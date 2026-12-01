@@ -116,10 +116,16 @@ export function sanitizeReply(text, { allowedUrls = null } = {}) {
         )
         .replace(/\s*\b(in|from|within) (the|my) (context|notes)( blocks?)?( (that )?I have( access to)?)?\b/gi, '')
         .replace(/\bcontext blocks?\b/gi, 'notes')
-        .replace(/\b(the|my) context (says|shows|states|mentions)\b/gi, 'my portfolio $2')
+        // Keep the case of the word replaced: "The context shows" opens a sentence.
+        .replace(/\b(the|my) context (says|shows|states|mentions)\b/gi, (m, w, verb) =>
+            `${w[0] === w[0].toUpperCase() ? 'My' : 'my'} portfolio ${verb}`,
+        )
+        .replace(/\bno (?:context )?block (says|shows|states|mentions)\b/gi, (m, verb) => `nothing I've shared ${verb}`)
         .replace(/\s+([.,;!?])/g, '$1')
         .replace(/\s{2,}/g, ' ')
-        .trim();
+        .trim()
+        // A replacement can land at the very start ("the context says" -> "my portfolio says").
+        .replace(/^(my|nothing) /, (w) => w[0].toUpperCase() + w.slice(1));
 }
 
 /**

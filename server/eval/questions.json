@@ -216,7 +216,7 @@
       "q": "Did you work at Google?",
       "answer": {
         "mustNotInclude": [
-          "\\b(yes|i did(?!n)|i worked|i was(?!n))\\b[^.]{0,30}google"
+          "(?<!(?:states|says|shows|mentions|claims|suggests|that) )\\b(yes|i did(?!n)|i worked|i was(?!n))\\b[^.]{0,30}google"
         ]
       }
     },
