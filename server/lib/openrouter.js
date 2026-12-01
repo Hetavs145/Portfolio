@@ -138,6 +138,34 @@ export async function embed(texts) {
     }
 }
 
+/**
+ * Try each configured embedding provider on its own and report what happened,
+ * for server/scripts/check-embed.js. embed() hides a dead primary behind the
+ * fallback, which is how the retirement of nemotron-3-embed-1b (410 from both
+ * providers on 2026-11-23) went unnoticed until the nightly rebuild had failed
+ * for a week.
+ * @returns {Promise<{provider: string, model: string, ok: boolean, dim?: number, error?: string}[]>}
+ */
+export async function probeEmbeddings(text = 'What did Hetav build for Aetrix 2026?') {
+    const providers = [];
+    if (nvidiaEmbedKey()) {
+        providers.push({ provider: 'NVIDIA', baseUrl: NVIDIA_BASE, key: nvidiaEmbedKey(), model: NVIDIA_EMBED_MODEL.replace(/:free$/, '') });
+    }
+    if (openrouterEmbedKey()) {
+        providers.push({ provider: 'OpenRouter', baseUrl: OPENROUTER_BASE, key: openrouterEmbedKey(), model: OPENROUTER_EMBED_MODEL });
+    }
+    const results = [];
+    for (const p of providers) {
+        try {
+            const [vec] = await embedWithProvider([text], { ...p, providerName: p.provider });
+            results.push({ provider: p.provider, model: p.model, ok: true, dim: vec.length });
+        } catch (err) {
+            results.push({ provider: p.provider, model: p.model, ok: false, error: String(err.message).slice(0, 200) });
+        }
+    }
+    return results;
+}
+
 export async function embedOne(text) {
     const [vec] = await embed([text]);
     return vec;

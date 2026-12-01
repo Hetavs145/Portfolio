@@ -1,7 +1,7 @@
 /**
  * In-memory vector store over the precomputed index.
  *
- * The vectors in index.json are genuine OpenRouter `nemotron-3-embed-1b:free`
+ * The vectors in index.json are genuine `nemotron-3.5-embed-1b` (NVIDIA NIM or OpenRouter)
  * embeddings — precomputing only changes *when* they are generated, not by whom.
  * Both Render free (ephemeral filesystem, 15-min spin-down) and Vercel (read-only
  * filesystem, no warm state) can read a committed file but cannot cache one they

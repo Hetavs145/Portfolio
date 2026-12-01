@@ -30,6 +30,16 @@ jobs:
       # validation, health); no keys needed.
       - name: API checks
         run: node server/scripts/check-api.js
+      # Is the configured embedding model alive on each provider? The eval
+      # alone can't tell: against an index built with another model it never
+      # calls the embedder.
+      - name: Embedding model check
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
+        run: node server/scripts/check-embed.js
       - name: Eval
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

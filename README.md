@@ -16,7 +16,7 @@ A modern, interactive developer portfolio built with React, Three.js, and Framer
 
 ### 🤖 AI Chat Agent & RAG Pipeline
 
-- **Real Vector RAG**: High-dimensional vector search using NVIDIA `nvidia/nemotron-3-embed-1b` (dim 2048) over **116 indexed knowledge chunks** across:
+- **Real Vector RAG**: High-dimensional vector search using NVIDIA `nvidia/nemotron-3.5-embed-1b` over **116 indexed knowledge chunks** across:
   - 💼 **LinkedIn**: 43 chunks (including 22 live posts, certifications, and experience)
   * 🐙 **GitHub**: 26 chunks (all project repositories & cleaned READMEs)
   * 📄 **Resumes**: 24 chunks (standard `.tex` & IMNU `.docx`)
@@ -149,7 +149,7 @@ flowchart TD
     LJSON --> CHUNK
     SITE --> CHUNK
 
-    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3-embed-1b:free<br/>batched 48/call → ~2 calls total"]
+    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3.5-embed-1b<br/>batched 48/call → ~2 calls total"]
     EMBED --> INDEX[("data/index.json<br/>70 chunks · 2048-dim<br/>committed to git")]
 
     style INDEX fill:#0a192f,stroke:#64ffda,color:#ccd6f6

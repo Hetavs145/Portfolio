@@ -25,8 +25,11 @@ export const isOpenrouterEmbed = () => Boolean(openrouterEmbedKey());
 export const chatKey = () => nvidiaChatKey() || openrouterChatKey();
 export const embedKey = () => nvidiaEmbedKey() || openrouterEmbedKey();
 
-export const NVIDIA_EMBED_MODEL = process.env.NVIDIA_EMBED_MODEL || "nvidia/nemotron-3-embed-1b";
-export const OPENROUTER_EMBED_MODEL = process.env.OPENROUTER_EMBED_MODEL || "nvidia/nemotron-3-embed-1b:free";
+// nemotron-3-embed-1b was retired on 2026-11-23 (410 from both providers).
+// Its successor is served by both under the same name, so the OpenRouter
+// fallback produces vectors in the same space as NVIDIA's.
+export const NVIDIA_EMBED_MODEL = process.env.NVIDIA_EMBED_MODEL || "nvidia/nemotron-3.5-embed-1b";
+export const OPENROUTER_EMBED_MODEL = process.env.OPENROUTER_EMBED_MODEL || "nvidia/nemotron-3.5-embed-1b:free";
 
 export const EMBED_MODEL =
     process.env.EMBED_MODEL ||

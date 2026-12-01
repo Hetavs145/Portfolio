@@ -22,6 +22,8 @@ on:
       - 'src/data/projects.js'
       - 'src/data/profile.js'
       - 'server/lib/sources/**'
+      # A new embedding model needs the index re-embedded with it.
+      - 'server/lib/config.js'
   schedule:
     # 03:00 UTC daily
     - cron: '0 3 * * *'
@@ -101,6 +103,16 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://portfolio.vaquah.in' }}
         run: node server/scripts/refresh-website.js
+
+      # Fail fast, with a clear message, if the embedding model was retired
+      # (nemotron-3-embed-1b was, on 2026-11-23, and every rebuild failed after).
+      - name: Embedding model check
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
+        run: node server/scripts/check-embed.js
 
       # Full rebuild every run: the previous index.json is deleted and every chunk
       # is re-embedded from scratch. GITHUB_TOKEN is the Actions-scoped token —
