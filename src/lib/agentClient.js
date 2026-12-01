@@ -8,6 +8,27 @@
 
 const apiBase = () => import.meta.env.VITE_AGENT_API_URL || '';
 
+/**
+ * Wake the backend as soon as someone opens the site. On Render's free plan it
+ * stops after 15 idle minutes and takes about a minute to start, so a visitor's
+ * first chat message would wait for that. A tiny request on page load starts
+ * the wake-up while they read. Once per tab session; failures are ignored.
+ * (The keep-alive workflow in .github/workflows/keep-alive.yml usually keeps it
+ * awake anyway; this covers a late or missed ping.)
+ */
+export function warmUpAgent() {
+    const base = apiBase();
+    if (!base) return; // same-origin API: nothing separate to wake
+    try {
+        if (sessionStorage.getItem('agent-warm')) return;
+        sessionStorage.setItem('agent-warm', '1');
+    } catch {
+        // storage blocked: warm up anyway
+    }
+    // no-cors: we only need the request to arrive, not to read the reply.
+    fetch(`${base.replace(/\/$/, '')}/`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+}
+
 /** Parse one SSE event block ("event: x\ndata: {...}"). */
 function parseEvent(block) {
     let event = 'message';

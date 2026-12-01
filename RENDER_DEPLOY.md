@@ -74,8 +74,15 @@ A correct answer mentions the MCP gateway, 19 tools and the 10-node LangGraph st
 If it answers vaguely, retrieval isn't reaching the resume chunk.
 
 **Cold starts:** the free tier spins down after 15 minutes of no traffic and takes about a
-minute to wake. The first message after a quiet period will feel slow. That's the platform,
-not the agent.
+minute to wake. Two things keep that away from visitors:
+
+- `.github/workflows/keep-alive.yml` pings the backend every 5 minutes (it replaces an
+  UptimeRobot monitor). The URL defaults to the production backend; override it with the
+  repository variable `AGENT_API_URL`. Run it by hand from the Actions tab to test.
+- The site sends one request to the backend when a visitor opens it (`warmUpAgent` in
+  `src/lib/agentClient.js`), so a late ping still wakes it before their first message.
+
+On a paid Render plan the service never sleeps: delete the workflow.
 
 ---
 
