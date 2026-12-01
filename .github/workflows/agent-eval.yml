@@ -8,6 +8,8 @@ on:
   pull_request:
     paths:
       - 'server/**'
+      - 'api/**'
+      - 'vercel.json'
       - 'src/data/**'
       - 'content/**'
 
@@ -24,6 +26,10 @@ jobs:
           node-version: '22'
       - name: Install server dependencies
         run: npm ci --prefix server || npm install --prefix server
+      # Offline checks of the Vercel entry points (CORS, rate limit,
+      # validation, health); no keys needed.
+      - name: API checks
+        run: node server/scripts/check-api.js
       - name: Eval
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
