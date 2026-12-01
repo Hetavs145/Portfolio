@@ -1,7 +1,7 @@
 name: Refresh knowledge base
 
 # Keeps the chatbot current without manual steps: re-scrapes LinkedIn and GitHub,
-# re-embeds, and commits the updated index. Render auto-deploys on push.
+# re-embeds, and commits the updated index. Vercel deploys the push, chat API included.
 #
 # This repo is public, so Actions minutes are free and unlimited.
 #
@@ -158,20 +158,5 @@ jobs:
             git push
           fi
 
-      # The server holds the index in module state, so a committed file only
-      # reaches visitors once the process restarts. Render redeploys on push when
-      # auto-deploy is on; set RENDER_DEPLOY_HOOK if it isn't, otherwise the bot
-      # keeps serving the previous vectors no matter how fresh the commit is.
-      - name: Trigger Render redeploy
-        env:
-          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-        # Guarded in shell, not with `if:` — a step's own `env:` isn't visible to
-        # its `if` expression, so that form would silently never run.
-        run: |
-          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-            echo "No RENDER_DEPLOY_HOOK secret set — relying on Render auto-deploy from the push."
-            echo "If auto-deploy is off, the live bot keeps serving the previous index."
-            exit 0
-          fi
-          curl -fsS -X POST "$RENDER_DEPLOY_HOOK" > /dev/null
-          echo "Redeploy triggered." 
+      # No redeploy step: Vercel deploys every push to main, this commit included,
+      # and the chat API (api/*.js) reads the committed index on its next start.

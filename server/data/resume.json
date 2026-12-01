@@ -109,11 +109,11 @@
     {
       "title": "Portfolio: RAG-Backed Personal Site",
       "meta": "2026",
-      "subtitle": "React, Vite, Three.js, Node.js, Express, NVIDIA NIM, GitHub Actions, Vercel, Render",
+      "subtitle": "React, Vite, Three.js, Node.js, NVIDIA NIM, GitHub Actions, Vercel Functions",
       "subtitleMeta": "",
       "bullets": [
         "RAG agent answers from 155 indexed chunks of my GitHub, LinkedIn and resumes, with cited, streamed replies and a recruiter mode that matches a job description to my profile.",
-        "A nightly GitHub Actions job scrapes and re-embeds the knowledge base behind a regression eval; deploys on Vercel, Render."
+        "A nightly GitHub Actions job scrapes and re-embeds the knowledge base behind a regression eval; site and API run on Vercel."
       ]
     },
     {

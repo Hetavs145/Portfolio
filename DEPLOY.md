@@ -1,88 +1,70 @@
 # Deploy guide
 
-Three places need configuration, and it matters which key goes where — putting the RapidAPI
-key in Render does nothing, because the LinkedIn scrape runs in GitHub Actions, not on the
-server.
+Two places need configuration, and it matters which key goes where — putting the RapidAPI
+key in Vercel does nothing, because the LinkedIn scrape runs in GitHub Actions, not in the
+chat API.
 
 | Where | What runs there | Keys it needs |
 | --- | --- | --- |
-| **Render** | `server/index.js` — the chat API | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (or `OPENROUTER_API_KEY`), `ALLOWED_ORIGINS`, `SITE_URL` |
-| **GitHub Actions** | daily knowledge-base refresh | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (or `OPENROUTER_API_KEY`), `RAPIDAPI_KEY` |
-| **Vercel** (or your static host) | the React site | `VITE_AGENT_API_URL` |
+| **Vercel** | the React site **and** the chat API (`api/*.js` serverless functions) | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (and/or `OPENROUTER_API_KEY`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GITHUB_ISSUES_TOKEN`, optional `ALLOWED_ORIGINS` |
+| **GitHub Actions** | daily knowledge-base refresh and the eval on PRs | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (or `OPENROUTER_API_KEY`), `RAPIDAPI_KEY` |
+
+Both the site and the API deploy from the same push to `main`, so there is no separate
+backend to host, keep awake or redeploy. (Production ran the API on Render's free plan until
+December 2026; serverless functions don't sleep, so no keep-alive is needed.)
 
 ---
 
-## 0. Rotate your keys first
+## 1. Vercel — site and chat API
 
-The keys currently in `.env` were pasted into a chat transcript, so treat them as public.
-
-1. Go to <https://openrouter.ai/keys>, delete the old keys, create two new ones.
-2. Use the new values everywhere below. `.env` is gitignored (and `.env.*` now too), so
-   nothing secret is committed either way — but a leaked key is a leaked key.
-
-OpenRouter keys are **not** model-scoped: one key works for both embeddings and chat. The
-reason for two is quota — pointing `OPENROUTER_EMBED_KEY` at a second account doubles your
-free 50-requests/day allowance.
-
----
-
-## 1. Render — the chat API
-
-Render dashboard → your service → **Environment**:
+Vercel → the project → **Settings → Environment Variables** (Production, and Preview if you
+want the chat to work on preview deployments):
 
 ```
-OPENROUTER_API_KEY     = sk-or-v1-...        (new key)
-OPENROUTER_EMBED_KEY   = sk-or-v1-...        (optional second key)
-ALLOWED_ORIGINS        = https://portfolio.vaquah.in
-SITE_URL               = https://portfolio.vaquah.in
+NVIDIA_API_KEY        = nvapi-...           chat (primary provider)
+NVIDIA_EMBED_KEY      = nvapi-...           query embeddings (may be the same key)
+OPENROUTER_API_KEY    = sk-or-v1-...        fallback provider (optional but recommended)
+TELEGRAM_BOT_TOKEN    = ...                 leads + unanswered-question alerts
+TELEGRAM_CHAT_ID      = ...
+GITHUB_ISSUES_TOKEN   = github_pat_...      opens kb-miss issues (Issues: read/write on this repo)
+ALLOWED_ORIGINS       = https://portfolio.vaquah.in   (optional, see below)
 ```
 
-Do **not** set `GROQ_API_KEY` — Groq has been removed entirely. If it's still there, delete it.
+**Do not set `VITE_AGENT_API_URL`.** Empty means the site calls its own `/api/chat`, which is
+what you want. Set it only to point the site at an API hosted somewhere else.
 
-**Settings** → confirm:
+`ALLOWED_ORIGINS`: requests from the site's own origin (production or a preview URL) are
+always allowed. Leave it unset and other websites can call the API too, spending your keys;
+set it to your domain to refuse them. Localhost is added automatically for development.
 
-| Setting | Value |
-| --- | --- |
-| Root Directory | `server` |
-| Build Command | `npm install` |
-| Start Command | `npm start` |
-
-`ALLOWED_ORIGINS` is the one that will bite you: leave it unset and the endpoint is open to
-every origin on the internet, backed by your API key. Set wrong and your own site gets a 403.
-Localhost origins are added automatically for development.
+`vercel.json` gives the functions 60 seconds (a streamed reply takes about 5–30s) and bundles
+`server/data/**`, the committed index and parsed resumes the agent reads at runtime.
 
 ### Verify
 
 ```bash
-curl https://<your-service>.onrender.com/
+curl https://portfolio.vaquah.in/api/health
 ```
 
 ```json
-{ "status": "ok", "retrieval": "vector", "chunks": 70, "indexBuiltAt": "..." }
+{ "status": "ok", "provider": "nvidia-nim", "retrieval": "vector", "chunks": 166, "indexBuiltAt": "..." }
 ```
 
-`"retrieval": "vector"` is the thing to check. If it says `lexical (no index)`, then
-`server/data/index.json` was not committed — run `npm run build:index` and push.
+`"retrieval": "vector"` is the thing to check. If it says `lexical (no index)`, the index
+wasn't bundled — check `functions` in `vercel.json` and that `server/data/index.json` is
+committed. `"provider": null` means the API keys aren't set for this environment.
 
 ```bash
-curl -X POST https://<your-service>.onrender.com/api/chat \
+curl -X POST https://portfolio.vaquah.in/api/chat \
   -H 'Content-Type: application/json' \
   -d '{"messages":[{"role":"user","content":"What is Kontexo?"}]}'
 ```
 
 A correct answer mentions the MCP gateway, 19 tools and the 10-node LangGraph state machine.
-If it answers vaguely, retrieval isn't reaching the resume chunk.
 
-**Cold starts:** the free tier spins down after 15 minutes of no traffic and takes about a
-minute to wake. Two things keep that away from visitors:
-
-- `.github/workflows/keep-alive.yml` pings the backend every 5 minutes (it replaces an
-  UptimeRobot monitor). The URL defaults to the production backend; override it with the
-  repository variable `AGENT_API_URL`. Run it by hand from the Actions tab to test.
-- The site sends one request to the backend when a visitor opens it (`warmUpAgent` in
-  `src/lib/agentClient.js`), so a late ping still wakes it before their first message.
-
-On a paid Render plan the service never sleeps: delete the workflow.
+**Rate limits** are per visitor IP (10 chat messages a minute, more per day; fewer for
+recruiter mode). On serverless each running instance counts separately, so they're a speed
+bump against scripts rather than a hard wall; the model providers' quotas are the backstop.
 
 ---
 
@@ -93,8 +75,8 @@ Repo → **Settings → Secrets and variables → Actions**.
 Secrets:
 
 ```
-OPENROUTER_API_KEY      (required — embeddings)
-OPENROUTER_EMBED_KEY    (optional)
+NVIDIA_API_KEY / NVIDIA_EMBED_KEY   (embeddings; or OPENROUTER_API_KEY)
+OPENROUTER_API_KEY      (fallback, and the eval's backup chat provider)
 RAPIDAPI_KEY            (LinkedIn; omit and LinkedIn is skipped cleanly)
 RAPIDAPI_KEY_FALLBACK   (optional second bucket)
 ```
@@ -110,7 +92,7 @@ Then **Actions → Refresh knowledge base → Run workflow** to test it once by 
 
 The workflow scrapes posts daily and the full profile on Mondays, which keeps monthly
 RapidAPI spend near 35 of the free 50 credits. It commits only when content actually
-changed, and Render redeploys on that push.
+changed, and Vercel deploys that push — the chat API included.
 
 ### LinkedIn needs one manual step
 
@@ -119,41 +101,44 @@ The API this was built against relocated. Subscribe (free tier) to the new listi
 <https://rapidapi.com/pnd-team-pnd-team/api/professional-network-data>
 
 Until you do, `refresh-linkedin.js` reports *"Not subscribed"*, keeps the last good snapshot,
-and every other source keeps working. Nothing breaks — the bot just has no LinkedIn data.
+and every other source keeps working.
 
 If the provider moves again, set the `RAPIDAPI_HOST` repo variable to the new host instead of
 changing code.
 
 ---
 
-## 3. Frontend
+## Local development
 
-Set `VITE_AGENT_API_URL` to your Render URL at build time. Empty means same-origin `/api/chat`,
-which is right only if you deploy `api/chat.js` on Vercel instead of using Render.
+```bash
+npm run server   # Express on :3001, same handlers as the Vercel functions (server/lib/handlers.js)
+npm run dev      # the site; set VITE_AGENT_API_URL=http://localhost:3001 in .env to use it
+```
 
-This value is inlined into the client bundle, so it is public by design. It is not a secret.
-
----
+`server/index.js` and `api/*.js` are both thin wrappers over `server/lib/handlers.js`, so local
+and production can't drift apart. The Express server also runs on any long-running Node host
+if you ever want one.
 
 ## Updating the knowledge base by hand
 
 ```bash
 npm run parse:resumes      # after editing either resume
 npm run refresh:linkedin   # pull latest posts/certs
-npm run build:index        # re-embed (~2 OpenRouter calls)
+npm run build:index        # re-embed
 npm run check:links        # confirm no project links 404
 git add server/data && git commit -m "chore: refresh knowledge base" && git push
 ```
 
-The push is what deploys it — Render serves the committed `index.json`.
+The push is what deploys it.
 
 ## Troubleshooting
 
 | Symptom | Cause |
 | --- | --- |
-| `"retrieval": "lexical (no index)"` | `server/data/index.json` not committed |
+| `"retrieval": "lexical (no index)"` | index not bundled or not committed (see Verify) |
 | `"lexical (index model mismatch)"` | index built with a different embedding model; re-run `build:index` |
-| 403 from `/api/chat` | `ALLOWED_ORIGINS` doesn't include your site's origin |
-| 503 "model pools are all busy" | every free model was rate-limited at once; transient, retry shortly |
+| `"provider": null` / `API_KEY not configured` | keys missing in Vercel for this environment (Production vs Preview) |
+| 403 from `/api/chat` | a cross-site caller not in `ALLOWED_ORIGINS` (your own site is always allowed) |
+| 429 | per-IP rate limit; wait a minute |
+| 503 "model pools are all busy" | every model was rate-limited at once; transient, retry shortly |
 | Answers are stale | the daily workflow hasn't run or is failing — check the Actions tab |
-| `OPENROUTER_API_KEY not configured` | env var missing on Render |

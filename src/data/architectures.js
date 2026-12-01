@@ -198,7 +198,7 @@ export const architectures = {
             },
             {
                 label: 'API',
-                nodes: [{ name: 'Express API', note: 'on Render · cited answers · Telegram alerts', accent: true }],
+                nodes: [{ name: 'Vercel Functions', note: 'serverless API · cited answers · Telegram alerts', accent: true }],
                 edge: 'hybrid retrieval',
             },
             {

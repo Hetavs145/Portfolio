@@ -12,15 +12,9 @@ import RealTimeDemo from './components/RealTimeDemo';
 import Contact from './components/Contact';
 import Experience from './components/Experience';
 import Achievements from './components/Achievements';
-import { warmUpAgent } from './lib/agentClient';
 
 function AppContent() {
     const { currentPage } = useRoute();
-
-    // Start waking the chatbot backend while the visitor looks around.
-    useEffect(() => {
-        warmUpAgent();
-    }, []);
 
     useEffect(() => {
         const lenis = new Lenis({

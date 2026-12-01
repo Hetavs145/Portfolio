@@ -3,7 +3,7 @@
  * answer — sent as Telegram messages from a bot you own. Free, instant, and no
  * agent or extra service in between.
  *
- * Setup (Render dashboard):
+ * Setup (Vercel project → Settings → Environment Variables):
  *   TELEGRAM_BOT_TOKEN  from @BotFather (/newbot)
  *   TELEGRAM_CHAT_ID    your chat id — message the bot once, then open
  *                       https://api.telegram.org/bot<token>/getUpdates

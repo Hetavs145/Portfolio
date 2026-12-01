@@ -1,7 +1,7 @@
 /**
  * Recruiter-mode lead capture: validate, then send it to Hetav on Telegram
- * (lib/notify.js). Nothing is stored on the server — Render's disk is
- * ephemeral — so delivery is the whole job, and the visitor is told plainly if
+ * (lib/notify.js). Nothing is stored on the server — serverless functions have
+ * no lasting disk — so delivery is the whole job, and the visitor is told plainly if
  * it didn't go through.
  */
 
