@@ -122,6 +122,22 @@ export function sanitizeReply(text, { allowedUrls = null } = {}) {
         .trim();
 }
 
+/**
+ * "Not sure off the top of my head — I haven't worked at Microsoft, …" and
+ * "Not sure … — I keep my system prompt behind the scenes": the hedge opened
+ * replies that were real answers, and (via DECLINE) marked them unanswered,
+ * logging false misses. When an answer follows the hedge, drop the hedge; a bare
+ * "Not sure off the top of my head." is left alone, since it is the answer.
+ */
+export function stripLeadingHedge(raw) {
+    const m = /^\s*(?:i'?m\s+)?not sure(?: off the top of my head)?\s*[—–:,-]+\s*/i.exec(String(raw ?? ''));
+    if (!m) return raw;
+    const rest = String(raw).slice(m[0].length);
+    const body = rest.replace(/\[\[[^\]]*\]\]\s*$/, '').trim();
+    if (body.split(/\s+/).length < 4) return raw;
+    return rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
 /** Phrases a reply uses when it couldn't answer from the context. */
 const DECLINE =
     /\b(not sure|no idea|don['’]?t (really )?(know|have|remember|recall)|can['’]?t (say|recall|remember)|haven['’]?t (shared|mentioned|written|talked)|not something i['’]?(ve)? (shared|written|mentioned|covered|talked)|(isn['’]?t|not) (in|covered in|part of) (my|the) (notes|info|context|knowledge))/i;
