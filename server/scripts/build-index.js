@@ -207,7 +207,8 @@ async function main() {
 
     console.log(`\nEmbedding ${inputs.length} chunks...`);
     const started = Date.now();
-    const vectors = await embed(inputs);
+    // Documents are "passages"; visitors' questions are embedded as "query" (lib/retrieve.js).
+    const vectors = await embed(inputs, { inputType: 'passage' });
     console.log(`Embedded in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 
     const dim = vectors[0]?.length ?? 0;

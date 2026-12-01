@@ -28,4 +28,16 @@ if (new Set(ok.map((r) => r.dim)).size > 1) {
     console.error('\nProviders return different vector sizes: the fallback cannot search the index. Use the same model on both.');
     process.exit(1);
 }
+// Same size isn't enough: the fallback must put the same text in the same
+// place, or its queries can't find passages the primary indexed.
+if (ok.length === 2) {
+    const [a, b] = ok.map((r) => r.vector);
+    const dot = a.reduce((s, x, i) => s + x * b[i], 0);
+    const cos = dot / (Math.hypot(...a) * Math.hypot(...b));
+    console.log(`Same question on both providers: cosine ${cos.toFixed(4)}`);
+    if (cos < 0.95) {
+        console.error('Providers embed the same text differently: the fallback would search the index blind.');
+        process.exit(1);
+    }
+}
 if (ok.length < results.length) console.warn('\nWarning: a provider failed; answers rely on the fallback.');
