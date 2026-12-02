@@ -1,24 +1,46 @@
 {
   "Hetavs145/Portfolio": [
     {
-      "date": "2026-11-22",
-      "message": "chore: refresh knowledge base [skip ci]"
+      "date": "2026-12-02",
+      "message": "Merge pull request #26"
     },
     {
-      "date": "2026-11-21",
-      "message": "chore: refresh knowledge base [skip ci]"
+      "date": "2026-12-01",
+      "message": "Reply wording: keep sentence case, no \"block\" leak; fix eval false alarm"
     },
     {
-      "date": "2026-11-20",
-      "message": "chore: refresh knowledge base [skip ci]"
+      "date": "2026-12-01",
+      "message": "Send input_type to the embedding API (nemotron-3.5 is asymmetric)"
     },
     {
-      "date": "2026-11-19",
-      "message": "chore: refresh knowledge base [skip ci]"
+      "date": "2026-12-01",
+      "message": "Switch to nemotron-3.5-embed-1b: the old embedding model was retired"
     },
     {
-      "date": "2026-11-18",
-      "message": "chore: refresh knowledge base [skip ci]"
+      "date": "2026-12-01",
+      "message": "Judge empty replies after the link guard; drop hedges that open answers"
+    }
+  ],
+  "Hetavs145/VaquaH": [
+    {
+      "date": "2026-12-01",
+      "message": "chore: refresh chat knowledge base"
+    },
+    {
+      "date": "2026-11-30",
+      "message": "chore: refresh chat knowledge base"
+    },
+    {
+      "date": "2026-11-29",
+      "message": "chore: refresh chat knowledge base"
+    },
+    {
+      "date": "2026-11-29",
+      "message": "README: current features; remove the API URL line (#25)"
+    },
+    {
+      "date": "2026-11-29",
+      "message": "Vercel: skip deploys for working branches and unchanged projects (#24)"
     }
   ],
   "Hetavs145/Sign2Text": [
@@ -57,20 +79,6 @@
     {
       "date": "2025-11-12",
       "message": "Initial project import"
-    }
-  ],
-  "Hetavs145/Phishing-detector": [
-    {
-      "date": "2026-09-10",
-      "message": "Correct hardcoded accuracy/feature-count claims to match real model"
-    },
-    {
-      "date": "2026-09-10",
-      "message": "Fix broken model, remove hardcoded phishing shortcut and fake fallback"
-    },
-    {
-      "date": "2025-11-14",
-      "message": "Initial commit"
     }
   ]
 }
