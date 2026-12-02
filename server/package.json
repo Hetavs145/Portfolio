@@ -13,7 +13,7 @@
     "notify:test": "node --env-file=../.env scripts/test-notify.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
+    "@vercel/functions": "^2.2.13",
     "express": "^4.18.2"
   },
   "engines": {

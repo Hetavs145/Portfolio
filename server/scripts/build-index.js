@@ -12,7 +12,7 @@
  * chunks are re-embedded every time, and a crash mid-run leaves no half-updated
  * file behind pretending to be current.
  *
- * The vectors are genuine OpenRouter `nvidia/nemotron-3-embed-1b:free` output.
+ * The vectors are genuine `nvidia/nemotron-3.5-embed-1b` output (NVIDIA NIM, OpenRouter as fallback).
  * They're generated here rather than at server boot because both Render free
  * (ephemeral filesystem, 15-min spin-down) and Vercel (read-only filesystem, no
  * warm state) would lose the cache and re-embed on every cold start — which at
@@ -207,7 +207,8 @@ async function main() {
 
     console.log(`\nEmbedding ${inputs.length} chunks...`);
     const started = Date.now();
-    const vectors = await embed(inputs);
+    // Documents are "passages"; visitors' questions are embedded as "query" (lib/retrieve.js).
+    const vectors = await embed(inputs, { inputType: 'passage' });
     console.log(`Embedded in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 
     const dim = vectors[0]?.length ?? 0;

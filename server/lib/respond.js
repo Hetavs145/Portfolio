@@ -1,6 +1,6 @@
 /**
- * Shared /api/chat response logic for both entry points (server/index.js on
- * Render, api/chat.js on Vercel).
+ * Shared /api/chat response logic for both entry points (api/chat.js on Vercel,
+ * server/index.js for local development).
  *
  * Clients that send `Accept: text/event-stream` get Server-Sent Events:
  *
@@ -15,6 +15,7 @@
 import { answer } from './retrieve.js';
 import { onAnswered } from './misses.js';
 import { fitSummary } from './fit.js';
+import { runAfterResponse } from './http.js';
 
 const BUSY = 'the free model pools are all busy right now — give it a minute and ask again';
 const FAILED = 'The agent had trouble answering. Try again in a moment.';
@@ -33,7 +34,7 @@ export async function respondAnswer(req, res, run, after) {
     if (!wantsStream(req)) {
         try {
             const result = await run();
-            after?.(result);
+            runAfterResponse(after?.(result));
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
             return res.end(JSON.stringify(result));
@@ -49,7 +50,7 @@ export async function respondAnswer(req, res, run, after) {
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
     res.setHeader('Connection', 'keep-alive');
-    // Stop reverse proxies (Render, nginx) from buffering the stream.
+    // Stop reverse proxies (nginx and similar) from buffering the stream.
     res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
 
@@ -59,7 +60,7 @@ export async function respondAnswer(req, res, run, after) {
     const heartbeat = setInterval(() => res.write(': ping\n\n'), 15_000);
     try {
         const result = await run((t) => send('token', { t }));
-        after?.(result);
+        runAfterResponse(after?.(result));
         send('done', result);
     } catch (err) {
         console.error('[agent:stream]', err.message);

@@ -116,9 +116,32 @@ export function sanitizeReply(text, { allowedUrls = null } = {}) {
         )
         .replace(/\s*\b(in|from|within) (the|my) (context|notes)( blocks?)?( (that )?I have( access to)?)?\b/gi, '')
         .replace(/\bcontext blocks?\b/gi, 'notes')
+        // Keep the case of the word replaced: "The context shows" opens a sentence.
+        .replace(/\b(the|my) context (says|shows|states|mentions)\b/gi, (m, w, verb) =>
+            `${w[0] === w[0].toUpperCase() ? 'My' : 'my'} portfolio ${verb}`,
+        )
+        .replace(/\bno (?:context )?block (says|shows|states|mentions)\b/gi, (m, verb) => `nothing I've shared ${verb}`)
         .replace(/\s+([.,;!?])/g, '$1')
         .replace(/\s{2,}/g, ' ')
-        .trim();
+        .trim()
+        // A replacement can land at the very start ("the context says" -> "my portfolio says").
+        .replace(/^(my|nothing) /, (w) => w[0].toUpperCase() + w.slice(1));
+}
+
+/**
+ * "Not sure off the top of my head — I haven't worked at Microsoft, …" and
+ * "Not sure … — I keep my system prompt behind the scenes": the hedge opened
+ * replies that were real answers, and (via DECLINE) marked them unanswered,
+ * logging false misses. When an answer follows the hedge, drop the hedge; a bare
+ * "Not sure off the top of my head." is left alone, since it is the answer.
+ */
+export function stripLeadingHedge(raw) {
+    const m = /^\s*(?:i'?m\s+)?not sure(?: off the top of my head)?\s*[—–:,-]+\s*/i.exec(String(raw ?? ''));
+    if (!m) return raw;
+    const rest = String(raw).slice(m[0].length);
+    const body = rest.replace(/\[\[[^\]]*\]\]\s*$/, '').trim();
+    if (body.split(/\s+/).length < 4) return raw;
+    return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 /** Phrases a reply uses when it couldn't answer from the context. */

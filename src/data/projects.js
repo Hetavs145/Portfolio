@@ -78,8 +78,8 @@ export const projects = [
     {
         title: 'Portfolio RAG Agent',
         description:
-            'RAG agent behind this site, refreshed nightly by CI. It answers from indexed chunks of Hetav\'s GitHub, LinkedIn and resumes with cited, streamed replies, plus a recruiter mode that matches a job description to his profile. A nightly GitHub Actions job scrapes LinkedIn and the site (Playwright), re-embeds the knowledge base, runs a regression eval and redeploys. Frontend on Vercel, Express API on Render.',
-        tech: ['React', 'Vite', 'Three.js', 'Node.js', 'Express', 'NVIDIA NIM', 'Hybrid RAG', 'GitHub Actions', 'Playwright', 'Vercel', 'Render'],
+            'RAG agent behind this site, refreshed nightly by CI. It answers from indexed chunks of Hetav\'s GitHub, LinkedIn and resumes with cited, streamed replies, plus a recruiter mode that matches a job description to his profile. A nightly GitHub Actions job scrapes LinkedIn and the site (Playwright), re-embeds the knowledge base, runs a regression eval and redeploys. Site and chat API both run on Vercel (serverless functions).',
+        tech: ['React', 'Vite', 'Three.js', 'Node.js', 'Express', 'NVIDIA NIM', 'Hybrid RAG', 'GitHub Actions', 'Playwright', 'Vercel Functions'],
         live: 'https://portfolio.vaquah.in',
         github: 'https://github.com/Hetavs145/Portfolio',
         featured: null,

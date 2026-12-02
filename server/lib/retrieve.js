@@ -7,7 +7,7 @@
  */
 
 import { embedOne, chat, stripMarkdown } from './openrouter.js';
-import { parseTrailer, citedSources, StreamFilter, sanitizeReply, allowedUrlsFor } from './citations.js';
+import { parseTrailer, citedSources, StreamFilter, sanitizeReply, allowedUrlsFor, stripLeadingHedge } from './citations.js';
 import { siteChunks } from './sources/site.js';
 import { resumeChunks } from './sources/resume.js';
 import {
@@ -244,14 +244,23 @@ export async function answer(messages, { onToken } = {}) {
     );
     filter?.end();
 
-    let { text, cited, unanswered } = parseTrailer(raw);
+    // Parse, drop a hedge that opens a real answer, then apply the guards
+    // (contact details, invented links). Emptiness is judged on the result: the
+    // link guard can remove every sentence, and an empty reply once reached a
+    // visitor that way ("Can I see Aven's repo?" -> "").
+    const allowedUrls = allowedUrlsFor(hits);
+    const finish = (rawText) => {
+        const parsed = parseTrailer(stripLeadingHedge(rawText));
+        return { ...parsed, text: sanitizeReply(parsed.text, { allowedUrls }) };
+    };
+    let { text, cited, unanswered } = finish(raw);
 
     // An empty reply ("thanks!" once came back as nothing but the citation
     // trailer, leaving a blank bubble): retry once, then fall back to a safe line.
     if (!stripMarkdown(text).trim()) {
         try {
             const retry = await chat([{ role: 'system', content: systemPrompt }, ...history]);
-            ({ text, cited, unanswered } = parseTrailer(retry.text));
+            ({ text, cited, unanswered } = finish(retry.text));
         } catch {
             // fall through to the safe line
         }
@@ -266,7 +275,6 @@ export async function answer(messages, { onToken } = {}) {
         onToken?.(stripMarkdown(text));
     }
 
-    text = sanitizeReply(text, { allowedUrls: allowedUrlsFor(hits) });
     const result = {
         message: stripMarkdown(text),
         // Chips for the visitor: the blocks the model says it used.

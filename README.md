@@ -16,7 +16,7 @@ A modern, interactive developer portfolio built with React, Three.js, and Framer
 
 ### 🤖 AI Chat Agent & RAG Pipeline
 
-- **Real Vector RAG**: High-dimensional vector search using NVIDIA `nvidia/nemotron-3-embed-1b` (dim 2048) over **116 indexed knowledge chunks** across:
+- **Real Vector RAG**: High-dimensional vector search using NVIDIA `nvidia/nemotron-3.5-embed-1b` over **116 indexed knowledge chunks** across:
   - 💼 **LinkedIn**: 43 chunks (including 22 live posts, certifications, and experience)
   * 🐙 **GitHub**: 26 chunks (all project repositories & cleaned READMEs)
   * 📄 **Resumes**: 24 chunks (standard `.tex` & IMNU `.docx`)
@@ -56,9 +56,9 @@ See [architecture_diagram.md](./architecture_diagram.md) for the full pipeline.
 - React Intersection Observer
 
 **Backend:**
-- Node.js + Express on Render (`server/index.js`) — this is what production runs
-- Vercel serverless handler (`api/chat.js`) as an alternative entry point
-- Both are thin wrappers over the shared `server/lib/`, so they cannot drift apart
+- Vercel serverless functions (`api/*.js`) — production, on the same origin as the site
+- Express (`server/index.js`) for local development
+- Both are thin wrappers over `server/lib/handlers.js`, so they cannot drift apart
 - OpenRouter (embeddings + chat) — the only LLM provider
 
 ## 🛠️ Local Development
@@ -76,19 +76,19 @@ npm run build
 
 ## 🚀 Deployment
 
-The frontend is a static build; the agent runs as an Express service on Render.
+Everything runs on Vercel: the static site and the chat API (`api/*.js` serverless
+functions) deploy together from each push to `main`.
 
-See **[RENDER_DEPLOY.md](./RENDER_DEPLOY.md)** for the full walkthrough — it covers which key
-goes in which dashboard, which is the easy thing to get wrong (the RapidAPI key belongs in
-GitHub Actions, not Render, because the LinkedIn scrape runs in CI).
+See **[DEPLOY.md](./DEPLOY.md)** for the full walkthrough — it covers which key goes in which
+dashboard, which is the easy thing to get wrong (the RapidAPI key belongs in GitHub Actions,
+not Vercel, because the LinkedIn scrape runs in CI).
 
 Quick version:
 
-1. Push to GitHub.
-2. Render → new Web Service → root directory `server`, build `npm install`, start `npm start`.
-3. Set `OPENROUTER_API_KEY` and `ALLOWED_ORIGINS` in Render's Environment tab.
-4. Deploy the static site anywhere, with `VITE_AGENT_API_URL` pointing at the Render URL.
-5. Add `OPENROUTER_API_KEY` and `RAPIDAPI_KEY` as GitHub repo secrets to enable the daily refresh.
+1. Import the repo in Vercel (it reads `vercel.json`).
+2. Set the API keys (NVIDIA and/or OpenRouter, Telegram, GitHub issues token) in Vercel's
+   Environment Variables. Leave `VITE_AGENT_API_URL` unset so the site calls its own `/api`.
+3. Add the same model keys and `RAPIDAPI_KEY` as GitHub repo secrets for the daily refresh.
 
 ### Knowledge base commands
 
@@ -149,7 +149,7 @@ flowchart TD
     LJSON --> CHUNK
     SITE --> CHUNK
 
-    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3-embed-1b:free<br/>batched 48/call → ~2 calls total"]
+    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3.5-embed-1b<br/>batched 48/call → ~2 calls total"]
     EMBED --> INDEX[("data/index.json<br/>70 chunks · 2048-dim<br/>committed to git")]
 
     style INDEX fill:#0a192f,stroke:#64ffda,color:#ccd6f6
@@ -157,9 +157,8 @@ flowchart TD
 ```
 
 The index is **precomputed and committed**. Not because vectors are cheap to store, but
-because neither free host can cache one it built: Render's filesystem is ephemeral and the
-service spins down after 15 minutes idle, and Vercel functions are read-only with no warm
-state. Building at boot would re-embed the whole corpus on every cold start and exhaust the
+because a serverless host can't cache one it built: Vercel functions have a read-only
+filesystem and no lasting state between instances. Building at boot would re-embed the whole corpus on every cold start and exhaust the
 50-requests/day free quota before a visitor ever asked anything. Reading a committed file is
 the one thing both platforms do well.
 
@@ -217,7 +216,7 @@ flowchart LR
     BUILD --> DIFF{"index changed?"}
     DIFF -- no --> STOP["no commit"]
     DIFF -- yes --> COMMIT["commit index.json"]
-    COMMIT --> DEPLOY["Render auto-deploys"]
+    COMMIT --> DEPLOY["Vercel deploys site + API"]
 
     style DEPLOY fill:#0a192f,stroke:#64ffda,color:#ccd6f6
 ```
@@ -229,10 +228,10 @@ push a new repo, and the bot can discuss it within a day with no manual step.
 
 | Piece | Runs on | Needs |
 | --- | --- | --- |
-| Static site | Vercel / any static host | `VITE_AGENT_API_URL` |
-| `server/index.js` | Render (free tier) | `OPENROUTER_API_KEY`, `ALLOWED_ORIGINS` |
-| `api/chat.js` | Vercel functions (alternative) | same |
-| Knowledge refresh | GitHub Actions | `OPENROUTER_API_KEY`, `RAPIDAPI_KEY` |
+| Static site | Vercel | nothing |
+| Chat API (`api/*.js`) | Vercel functions | model keys, Telegram, `GITHUB_ISSUES_TOKEN` |
+| `server/index.js` | local development | same as the API |
+| Knowledge refresh | GitHub Actions | model keys, `RAPIDAPI_KEY` |
 
-`server/index.js` and `api/chat.js` are both thin wrappers over `server/lib/` — the same
-retrieval, prompt and client code, so the two entry points cannot drift apart.
+`api/*.js` and `server/index.js` are both thin wrappers over `server/lib/handlers.js` — the
+same retrieval, prompt and client code, so the two entry points cannot drift apart.

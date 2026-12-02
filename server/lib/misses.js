@@ -38,7 +38,8 @@ export function onAnswered(messages, result) {
     reported.set(key, Date.now());
     if (reported.size > 500) reported.delete(reported.keys().next().value);
 
-    reportMiss(question, result).catch((err) => console.warn('[misses]', err.message));
+    // Returned so the caller can keep a serverless function alive until it lands.
+    return reportMiss(question, result).catch((err) => console.warn('[misses]', err.message));
 }
 
 async function reportMiss(question, result) {

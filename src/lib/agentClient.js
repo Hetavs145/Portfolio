@@ -1,5 +1,6 @@
 /**
- * Client for the portfolio agent API (server/index.js on Render, or api/ on Vercel).
+ * Client for the portfolio agent API: the Vercel functions in api/, on the same
+ * origin as the site. Set VITE_AGENT_API_URL only to point at an API hosted elsewhere.
  *
  * streamAgent() asks for Server-Sent Events and calls onToken as the reply is
  * written; it falls back transparently to a plain JSON response if the server
@@ -7,6 +8,7 @@
  */
 
 const apiBase = () => import.meta.env.VITE_AGENT_API_URL || '';
+
 
 /** Parse one SSE event block ("event: x\ndata: {...}"). */
 function parseEvent(block) {

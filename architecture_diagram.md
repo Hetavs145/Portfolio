@@ -30,7 +30,7 @@ flowchart TD
     LJSON --> CHUNK
     SITE --> CHUNK
 
-    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3-embed-1b:free<br/>batched 48/call → ~2 calls total"]
+    CHUNK --> EMBED["OpenRouter /embeddings<br/>nvidia/nemotron-3.5-embed-1b<br/>batched 48/call → ~2 calls total"]
     EMBED --> INDEX[("data/index.json<br/>70 chunks · 2048-dim<br/>committed to git")]
 
     style INDEX fill:#0a192f,stroke:#64ffda,color:#ccd6f6

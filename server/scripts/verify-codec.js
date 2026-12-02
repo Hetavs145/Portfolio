@@ -24,7 +24,7 @@ const K = 5;
 const chunks = dedupeIds([...resumeChunks(), ...siteChunks(), ...linkedinChunks()]);
 console.log(`Embedding ${chunks.length} chunks (GitHub skipped — network-dependent)...`);
 
-const floats = await embed(chunks.map((c) => `${c.title}\n${c.text}`));
+const floats = await embed(chunks.map((c) => `${c.title}\n${c.text}`), { inputType: 'passage' });
 const quantised = floats.map((v) => {
     const { b64, scale } = encodeVector(v);
     return decodeVector(b64, scale);
