@@ -2,6 +2,10 @@
   "Hetavs145/Portfolio": [
     {
       "date": "2026-12-02",
+      "message": "chore: refresh knowledge base [skip ci]"
+    },
+    {
+      "date": "2026-12-02",
       "message": "Merge pull request #26"
     },
     {
@@ -15,13 +19,13 @@
     {
       "date": "2026-12-01",
       "message": "Switch to nemotron-3.5-embed-1b: the old embedding model was retired"
-    },
-    {
-      "date": "2026-12-01",
-      "message": "Judge empty replies after the link guard; drop hedges that open answers"
     }
   ],
   "Hetavs145/VaquaH": [
+    {
+      "date": "2026-12-02",
+      "message": "chore: refresh chat knowledge base"
+    },
     {
       "date": "2026-12-01",
       "message": "chore: refresh chat knowledge base"
@@ -37,10 +41,6 @@
     {
       "date": "2026-11-29",
       "message": "README: current features; remove the API URL line (#25)"
-    },
-    {
-      "date": "2026-11-29",
-      "message": "Vercel: skip deploys for working branches and unchanged projects (#24)"
     }
   ],
   "Hetavs145/Sign2Text": [
