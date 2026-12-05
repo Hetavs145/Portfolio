@@ -1,6 +1,10 @@
 {
   "Hetavs145/Portfolio": [
     {
+      "date": "2026-12-04",
+      "message": "chore: refresh knowledge base [skip ci]"
+    },
+    {
       "date": "2026-12-03",
       "message": "chore: refresh knowledge base [skip ci]"
     },
@@ -15,13 +19,13 @@
     {
       "date": "2026-12-01",
       "message": "Reply wording: keep sentence case, no \"block\" leak; fix eval false alarm"
-    },
-    {
-      "date": "2026-12-01",
-      "message": "Send input_type to the embedding API (nemotron-3.5 is asymmetric)"
     }
   ],
   "Hetavs145/VaquaH": [
+    {
+      "date": "2026-12-04",
+      "message": "chore: refresh chat knowledge base"
+    },
     {
       "date": "2026-12-03",
       "message": "chore: refresh chat knowledge base"
@@ -36,10 +40,6 @@
     },
     {
       "date": "2026-11-30",
-      "message": "chore: refresh chat knowledge base"
-    },
-    {
-      "date": "2026-11-29",
       "message": "chore: refresh chat knowledge base"
     }
   ],
