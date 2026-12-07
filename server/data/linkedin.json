@@ -1,52 +1,18 @@
 {
   "source": "rapidapi",
   "profileUrl": "https://www.linkedin.com/in/hetav-shah-26601722b/",
-  "fetchedAt": "2026-12-06T03:11:32.160Z",
+  "fetchedAt": "2026-12-07T03:13:10.443Z",
   "profile": {
     "headline": "Curious Maverick & Nomad in search of the Right Destination | Agentic AI 🤖 | Machine Learning| Full Stack Dev | Dedicated to Advancing Technology|Tech Freak",
     "summary": "🏆&nbsp;Aetrix (PDEU) Grand Prize Winner : Turned 36 hours of caffeine into a working product | Noisy Like a Photon and Silent like a Wave🌀 | A explorer in search of a \"Right Destination\"👨‍💻 | J Shaped Progressor📈😉|LazyAmbitious",
     "location": "India",
     "positions": [
       {
-        "companyId": 145194768,
-        "companyName": "SWAYAM – The Entrepreneurship Club of IMNU",
-        "companyUsername": "swayam-the-entrepreneurship-club-of-imnu",
-        "companyURL": "https://www.linkedin.com/company/swayam-the-entrepreneurship-club-of-imnu/",
-        "companyLogo": "https://media.licdn.com/dms/image/v2/D4D0BAQFOhCtw_UquAw/company-logo_100_100/B4DaDASzvWJgAM-/0/1789932551344/swayam_the_entrepreneurship_club_of_imnu_logo?e=1796860800&v=beta&t=_GGqPgYaJQDC8OrC7v1zfZOPOrQlhCD3Mtp5NTo0NXU",
-        "companyIndustry": "Higher Education",
-        "companyStaffCountRange": "11 - 50",
-        "title": "Student Coordinator",
-        "multiLocaleTitle": {
-          "en_US": "Student Coordinator"
-        },
-        "multiLocaleCompanyName": {
-          "en_US": "SWAYAM – The Entrepreneurship Club of IMNU"
-        },
-        "multiLocaleDescription": {
-          "en_US": "Responsible for Administration,Public Relations and Events Management"
-        },
-        "location": "Ahmedabad",
-        "locationId": 104990346,
-        "locationType": "",
-        "description": "Responsible for Administration,Public Relations and Events Management",
-        "employmentType": "",
-        "start": {
-          "year": 2026,
-          "month": 7,
-          "day": 0
-        },
-        "end": {
-          "year": 0,
-          "month": 0,
-          "day": 0
-        }
-      },
-      {
         "companyId": 107745252,
         "companyName": "Harkeswanen",
         "companyUsername": "harkeswanen",
         "companyURL": "https://www.linkedin.com/company/harkeswanen/",
-        "companyLogo": "https://media.licdn.com/dms/image/v2/D4D0BAQGzn-OCLKFibQ/company-logo_100_100/B4DaG3mXGMKYAI-/0/1794081649392/harkeswanen_logo?e=1796860800&v=beta&t=aq-c70Plt4NQSprtZWZsixvWk6JS0wtCi5FuXraRGgM",
+        "companyLogo": "https://media.licdn.com/dms/image/v2/D4D0BAQGzn-OCLKFibQ/company-logo_100_100/B4DaG3mXGMKYAI-/0/1794081649392/harkeswanen_logo?e=1798070400&v=beta&t=OG6sq_3KsPT9cX-LWCBU3lF1CY5KbXWKggj82wzLPzg",
         "companyIndustry": "Computer Software",
         "companyStaffCountRange": "2 - 10",
         "title": "Founder",
@@ -80,7 +46,7 @@
         "companyName": "NTS Nihon Global",
         "companyUsername": "nts-nihon-global",
         "companyURL": "https://www.linkedin.com/company/nts-nihon-global/",
-        "companyLogo": "https://media.licdn.com/dms/image/v2/C4D0BAQE6f3jhCOxwxA/company-logo_400_400/company-logo_400_400/0/1677356542717?e=1796860800&v=beta&t=IVkLZwuTXX_67STsDkfD0FhY5qTCHWrjEMkzZcdcuRA",
+        "companyLogo": "https://media.licdn.com/dms/image/v2/C4D0BAQE6f3jhCOxwxA/company-logo_400_400/company-logo_400_400/0/1677356542717?e=1798070400&v=beta&t=XVg_vazLt1sodluC7-SAKKgQhgOxnKJymKTynPzsH6I",
         "companyIndustry": "Computer Software",
         "companyStaffCountRange": "501 - 1000",
         "title": "Full-stack Developer Intern",
@@ -131,17 +97,17 @@
         "schoolId": "15096420",
         "logo": [
           {
-            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_200_200/company-logo_200_200/0/1708176267470?e=1796860800&v=beta&t=YSPFkwB2XNj43mIywT3teEGar3JFcTVsDi6UuW6EFTU",
+            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_200_200/company-logo_200_200/0/1708176267470?e=1798070400&v=beta&t=HRTDdPYQcJjVo_ABFKVpHLcw5EXRnCkhST5hqqEGPLw",
             "width": 200,
             "height": 200
           },
           {
-            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_100_100/company-logo_100_100/0/1708176267470?e=1796860800&v=beta&t=Pitfmq0YUrCQ6AuUuOiFMedqpSVlhXlzjKFEc-nnhl8",
+            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_100_100/company-logo_100_100/0/1708176267470?e=1798070400&v=beta&t=I1C6WgZx5jocLyhsoe5U6vAD_0-0mnUrhEbpuI5fj6I",
             "width": 100,
             "height": 100
           },
           {
-            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_400_400/company-logo_400_400/0/1708176267470?e=1796860800&v=beta&t=qcxkM8hNfsFXmYVYx_IsWfgqP3gkRrtgDnKcB2atu98",
+            "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHZ6vmo4k-kqw/company-logo_400_400/company-logo_400_400/0/1708176267470?e=1798070400&v=beta&t=2hZsR8jF9IVpmMLEjWiYfzBXDSXWeURUl1U662XzXCk",
             "width": 400,
             "height": 400
           }
@@ -379,6 +345,39 @@
     ],
     "certifications": [
       {
+        "name": "Bloomberg Market Concepts",
+        "start": {
+          "year": 2026,
+          "month": 11,
+          "day": 0
+        },
+        "end": {
+          "year": 0,
+          "month": 0,
+          "day": 0
+        },
+        "authority": "Bloomberg",
+        "company": {
+          "name": "Bloomberg",
+          "universalName": "bloomberg",
+          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQF0uyE7RGKDGg/company-logo_200_200/company-logo_200_200/0/1631374698859/bloomberg_lp_logo?e=1798070400&v=beta&t=SDt221V6I1N1K80oFgMzitw_Yu7AFOxuCzOROp3UA4A",
+          "staffCountRange": {},
+          "headquarter": {}
+        },
+        "timePeriod": {
+          "start": {
+            "year": 0,
+            "month": 0,
+            "day": 0
+          },
+          "end": {
+            "year": 0,
+            "month": 0,
+            "day": 0
+          }
+        }
+      },
+      {
         "name": "Power BI for Beginners",
         "start": {
           "year": 2026,
@@ -394,7 +393,7 @@
         "company": {
           "name": "Simplilearn",
           "universalName": "simplilearn",
-          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGrNBFNEIlxNg/company-logo_400_400/B56ZzhMj53KYAY-/0/1773304692834/simplilearn_logo?e=1796860800&v=beta&t=-cuJ5Lhxv6W4GQpTb_p39_ZyCFUKZFjuMsKPkYYYKNQ",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGrNBFNEIlxNg/company-logo_400_400/B56ZzhMj53KYAY-/0/1773304692834/simplilearn_logo?e=1798070400&v=beta&t=Eq8jDyjJfjftwcVSaYpItGZoHgcY2COP3hM0gI1Ybfg",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -427,7 +426,7 @@
         "company": {
           "name": "People Labs Pvt Ltd",
           "universalName": "people-labs-pvt-ltd",
-          "logo": "https://media.licdn.com/dms/image/v2/C4E0BAQGQktgJYxX_pw/company-logo_200_200/company-logo_200_200/0/1630586375036/people_labs_pvt_ltd_logo?e=1796860800&v=beta&t=2AQWH3WalWBnGDz3Em_ddw1GMf2x35XiphRSDUL5JC0",
+          "logo": "https://media.licdn.com/dms/image/v2/C4E0BAQGQktgJYxX_pw/company-logo_200_200/company-logo_200_200/0/1630586375036/people_labs_pvt_ltd_logo?e=1798070400&v=beta&t=fcGYdEPYVNVGKAD-AfLSoOKDmXCZrtnsiBBzV-wYN64",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -460,7 +459,7 @@
         "company": {
           "name": "Amazon Web Services (AWS)",
           "universalName": "amazon-web-services",
-          "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQFqdm1TZ-RZKQ/company-logo_400_400/B4EZgOay6gHEAg-/0/1752588562343/amazon_web_services_logo?e=1796860800&v=beta&t=2EBA5jV2k25evS4tyaND_UMCg55_rjn8B2ogYYbRo4w",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQES78n6H3ikdg/company-logo_100_100/B56aItQG3UJsAI-/0/1796055527098/amazon_web_services_logo?e=1798070400&v=beta&t=zfxGwtTf-hELpf0dkL8yTZPO2WDJnoQpD0WP6yK7-WU",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -493,7 +492,7 @@
         "company": {
           "name": "Simplilearn",
           "universalName": "simplilearn",
-          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGrNBFNEIlxNg/company-logo_400_400/B56ZzhMj53KYAY-/0/1773304692834/simplilearn_logo?e=1796860800&v=beta&t=-cuJ5Lhxv6W4GQpTb_p39_ZyCFUKZFjuMsKPkYYYKNQ",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGrNBFNEIlxNg/company-logo_400_400/B56ZzhMj53KYAY-/0/1773304692834/simplilearn_logo?e=1798070400&v=beta&t=Eq8jDyjJfjftwcVSaYpItGZoHgcY2COP3hM0gI1Ybfg",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -526,7 +525,7 @@
         "company": {
           "name": "Hero MotoCorp",
           "universalName": "heromotocorp",
-          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGWyWL5FO6LCQ/company-logo_200_200/B56ZpxxW.tI4AM-/0/1762845356644?e=1796860800&v=beta&t=YC_enwXvz4TvoAO968jIv7A0ovI560MEIH-E2Rbrce4",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQGWyWL5FO6LCQ/company-logo_200_200/B56ZpxxW.tI4AM-/0/1762845356644?e=1798070400&v=beta&t=G5BsbKe6UdFgAC_yc4miiHHlWCo1jpumP5--GWmgnDo",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -559,7 +558,7 @@
         "company": {
           "name": "Nation with NaMo",
           "universalName": "nationwithnamo",
-          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQHRGUz46gfLaw/company-logo_200_200/company-logo_200_200/0/1644842003637/nationwithnamo_logo?e=1796860800&v=beta&t=ebGpuyCBuDRD7fdv9UoPQMWseTSB2OsKP3tNpKhajDA",
+          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQHRGUz46gfLaw/company-logo_200_200/company-logo_200_200/0/1644842003637/nationwithnamo_logo?e=1798070400&v=beta&t=d7tYAw-_3ShVzsZK2H6J83EZMrfRjSpi8Law6HXMJv8",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -592,7 +591,7 @@
         "company": {
           "name": "Unstop",
           "universalName": "unstop",
-          "logo": "https://media.licdn.com/dms/image/v2/D560BAQHqqREuYOZewQ/company-logo_200_200/company-logo_200_200/0/1701272685881/unstop_logo?e=1796860800&v=beta&t=x3ZgKWotV8StS5JfAnYqQMs1OjYyDSF-MlkW2YiS8RY",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQHqqREuYOZewQ/company-logo_200_200/company-logo_200_200/0/1701272685881/unstop_logo?e=1798070400&v=beta&t=CNdVLd7QJX1SXeYKFxzR5etq7T1pcAgw_q1UeQ5Hr2o",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -625,7 +624,7 @@
         "company": {
           "name": "NTS Nihon Global",
           "universalName": "nts-nihon-global",
-          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQE6f3jhCOxwxA/company-logo_200_200/company-logo_200_200/0/1677356542717?e=1796860800&v=beta&t=0sW-Gmuq48KinIK8sj9pYF1O4rc0z1Qf3OoQpMyYFq4",
+          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQE6f3jhCOxwxA/company-logo_200_200/company-logo_200_200/0/1677356542717?e=1798070400&v=beta&t=RAN2xQENDYeJHPsLzbLb0b5ed_J2IQCYhQC_tjHDixk",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -658,7 +657,7 @@
         "company": {
           "name": "Unstop",
           "universalName": "unstop",
-          "logo": "https://media.licdn.com/dms/image/v2/D560BAQHqqREuYOZewQ/company-logo_200_200/company-logo_200_200/0/1701272685881/unstop_logo?e=1796860800&v=beta&t=x3ZgKWotV8StS5JfAnYqQMs1OjYyDSF-MlkW2YiS8RY",
+          "logo": "https://media.licdn.com/dms/image/v2/D560BAQHqqREuYOZewQ/company-logo_200_200/company-logo_200_200/0/1701272685881/unstop_logo?e=1798070400&v=beta&t=CNdVLd7QJX1SXeYKFxzR5etq7T1pcAgw_q1UeQ5Hr2o",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -691,7 +690,7 @@
         "company": {
           "name": "Coursera",
           "universalName": "coursera",
-          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQGexnfBxeEG-g/company-logo_200_200/company-logo_200_200/0/1630530042036/coursera_logo?e=1796860800&v=beta&t=wCeBBpRYcGg6IsjWPVxoyxzYVYmyZ0bzDbVoaDOM3Xs",
+          "logo": "https://media.licdn.com/dms/image/v2/C4D0BAQGexnfBxeEG-g/company-logo_200_200/company-logo_200_200/0/1630530042036/coursera_logo?e=1798070400&v=beta&t=s2nXiZqU8rWOve5xq7JhJoB34tfl1AXMY1c0k7lZEKE",
           "staffCountRange": {},
           "headquarter": {}
         },
@@ -735,22 +734,22 @@
               {
                 "width": 400,
                 "height": 400,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_400_400/B4DaF5t9vxKcAg-/0/1793043456238?e=1796860800&v=beta&t=G8AA_SS6simyJsg2bILiz4qFVLOjjAItAU0Rk1tZjmE"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_400_400/B4DaF5t9vxKcAg-/0/1793043456238?e=1798070400&v=beta&t=2ibU27mkwZ0T02qJViCr22OhQ_NO1kAotj24EsQwCPY"
               },
               {
                 "width": 100,
                 "height": 100,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_100_100/B4DaF5t9vxKcAY-/0/1793043456238?e=1796860800&v=beta&t=TLQm_R4_K6lZSF28fCiAgeoFuMd7WqToThq42mCdvus"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_100_100/B4DaF5t9vxKcAY-/0/1793043456238?e=1798070400&v=beta&t=-pyWdS6txroC1XNAyR30a8zXiZsjx_YHvOHht1BV7S0"
               },
               {
                 "width": 800,
                 "height": 800,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-crop_800_800/B4DaF5t9vxKcAI-/0/1793043456238?e=1796860800&v=beta&t=nhn75Ax-R1lSJxQ9mmRkRzvBIpq3GvazjC1cgRzlcB4"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-crop_800_800/B4DaF5t9vxKcAI-/0/1793043456238?e=1798070400&v=beta&t=b-IwDsIdg8i9BQI-WmiTnVyN5bscIbf5oQUd6nwWPFY"
               },
               {
                 "width": 200,
                 "height": 200,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_200_200/B4DaF5t9vxKcAc-/0/1793043456238?e=1796860800&v=beta&t=9gLTWvwarpYdBALcVDmxUPSKM6bdXWmh_3rZyvOBNHQ"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_200_200/B4DaF5t9vxKcAc-/0/1793043456238?e=1798070400&v=beta&t=kKYlauqTdZEstEVhxUyYAYPwEfa_HtXLjZLOCHKGTJo"
               }
             ],
             "headline": "Curious Maverick & Nomad in search of the Right Destination | Agentic AI 🤖 | Machine Learning| Full Stack Dev | Dedicated to Advancing Technology|Tech Freak",
@@ -782,22 +781,22 @@
               {
                 "width": 400,
                 "height": 400,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_400_400/B4DaF5t9vxKcAg-/0/1793043456238?e=1796860800&v=beta&t=G8AA_SS6simyJsg2bILiz4qFVLOjjAItAU0Rk1tZjmE"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_400_400/B4DaF5t9vxKcAg-/0/1793043456238?e=1798070400&v=beta&t=2ibU27mkwZ0T02qJViCr22OhQ_NO1kAotj24EsQwCPY"
               },
               {
                 "width": 100,
                 "height": 100,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_100_100/B4DaF5t9vxKcAY-/0/1793043456238?e=1796860800&v=beta&t=TLQm_R4_K6lZSF28fCiAgeoFuMd7WqToThq42mCdvus"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_100_100/B4DaF5t9vxKcAY-/0/1793043456238?e=1798070400&v=beta&t=-pyWdS6txroC1XNAyR30a8zXiZsjx_YHvOHht1BV7S0"
               },
               {
                 "width": 800,
                 "height": 800,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-crop_800_800/B4DaF5t9vxKcAI-/0/1793043456238?e=1796860800&v=beta&t=nhn75Ax-R1lSJxQ9mmRkRzvBIpq3GvazjC1cgRzlcB4"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-crop_800_800/B4DaF5t9vxKcAI-/0/1793043456238?e=1798070400&v=beta&t=b-IwDsIdg8i9BQI-WmiTnVyN5bscIbf5oQUd6nwWPFY"
               },
               {
                 "width": 200,
                 "height": 200,
-                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_200_200/B4DaF5t9vxKcAc-/0/1793043456238?e=1796860800&v=beta&t=9gLTWvwarpYdBALcVDmxUPSKM6bdXWmh_3rZyvOBNHQ"
+                "url": "https://media.licdn.com/dms/image/v2/D4D03AQEX016INFxUHw/profile-displayphoto-scale_200_200/B4DaF5t9vxKcAc-/0/1793043456238?e=1798070400&v=beta&t=kKYlauqTdZEstEVhxUyYAYPwEfa_HtXLjZLOCHKGTJo"
               }
             ],
             "headline": "Curious Maverick & Nomad in search of the Right Destination | Agentic AI 🤖 | Machine Learning| Full Stack Dev | Dedicated to Advancing Technology|Tech Freak",
