@@ -252,6 +252,41 @@ export const architectures = {
             },
         ],
     },
+    'InVaq Billing': {
+        source: 'InVaq Billing (private repo) · components from the resume',
+        layers: [
+            {
+                label: 'CLIENTS',
+                nodes: [
+                    { name: 'Web', note: 'React · TypeScript' },
+                    { name: 'Desktop', note: 'Tauri' },
+                    { name: 'Android', note: 'Expo' },
+                ],
+                edge: 'invoices · scans',
+            },
+            {
+                label: 'AI SCAN',
+                nodes: [
+                    { name: 'Gemini extraction', note: 'schema-constrained · asks on doubtful readings', accent: true },
+                    { name: 'Failover', note: 'keys + providers · one quota reservation, refunded on failure' },
+                    { name: 'Guards', note: 'Redis rate limits · prompt-injection tests' },
+                ],
+                edge: 'encrypted writes',
+            },
+            {
+                label: 'DATA',
+                nodes: [
+                    { name: 'Firestore', note: 'multi-tenant · India, EU, US databases' },
+                    { name: 'Field encryption', note: 'XChaCha20-Poly1305 · enforced by security rules' },
+                ],
+                edge: 'signed hashes',
+            },
+            {
+                label: 'TRUST',
+                nodes: [{ name: 'Public verification', note: 'Ed25519-signed invoice hashes' }],
+            },
+        ],
+    },
     'Cartoon Shorts Engine': {
         source: 'Cartoon Shorts Engine (private repo) · components from the resume',
         layers: [

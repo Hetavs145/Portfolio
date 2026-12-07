@@ -35,16 +35,6 @@ export const achievements = [
         ],
     },
     {
-        icon: 'Users',
-        title: 'Position of Responsibility',
-        subtitle: 'Swayam — The Entrepreneurship Club, IMNU · 2026–2028',
-        color: 'teal',
-        details: [
-            'Member and Student Coordinator, Swayam — The Entrepreneurship Club, IMNU.',
-            'Responsible for Administration, Public Relations and Event Management.',
-        ],
-    },
-    {
         icon: 'Award',
         title: 'Certifications',
         subtitle: null,
