@@ -9,21 +9,25 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{9.2}{11}}
+\renewcommand\small{\@setfontsize\small{8.3}{9.8}}
+\makeatother
+\normalsize
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
-% section headings: small caps, rule underneath
 \titleformat{\section}
   {\normalsize\bfseries\uppercase}
   {}{0em}{}[\vspace{-0.7em}\rule{\textwidth}{0.6pt}]
-\titlespacing{\section}{0pt}{4pt}{2.5pt}
+\titlespacing{\section}{0pt}{5pt}{3pt}
 
 \newcommand{\entry}[2]{%
   \textbf{#1}\hfill{\small #2}\par\vspace{1pt}}
 \newcommand{\sub}[2]{%
   {\small\itshape #1}\hfill{\small\itshape #2}\par\vspace{2pt}}
 
-\setlist[itemize]{leftmargin=1.1em, topsep=0.8pt, itemsep=0.2pt, parsep=0pt, label=\textbullet}
+\setlist[itemize]{leftmargin=1.1em, topsep=0.8pt, itemsep=0.4pt, parsep=0pt, label=\textbullet}
 
 \begin{document}
 
@@ -43,16 +47,15 @@
 
 %======================== SUMMARY ========================
 \section{Summary}
-MBA (Finance major, Digital Transformation and Analytics minor) with a B.Tech in Computer Science, building AI systems that automate business and finance workflows end to end. I design the whole system first, build it AI-first and deploy it myself (Docker, GitHub Actions, Vercel, Render, Supabase, Linux VPS). Shipped: TrafficMind, a 6-agent LangGraph traffic-incident co-pilot that took 1st place at Aetrix 2026; Aven, an agent-run CRM with an approvals queue and audit trail; and VaquaH, a live commerce platform with Razorpay payments. Led the intern team at NTS Global Nihon. I pair production engineering with an MBA's business and analytics lens to turn manual workflows into governed, self-serve systems. Finance is a growing strength I am building alongside the MBA.
+MBA (Finance major, Digital Transformation and Analytics minor) with a B.Tech in Computer Science, building AI systems that automate business and finance workflows end to end. I design the whole system first and build it AI-first: a 6-agent LangGraph co-pilot that took 1st place at Aetrix 2026, an agent-run CRM with an approvals queue and audit trail covering leads, proposals and invoices, and a live commerce platform with Razorpay payments. Led the intern team at NTS Global Nihon. I pair production engineering with an MBA's business and analytics lens to turn manual workflows into governed, self-serve systems. Finance is a growing strength: I am building its fundamentals alongside the MBA.
 
 %======================== SKILLS ========================
 \section{Skills}
-\begin{tabular}{@{}p{0.155\textwidth}p{0.825\textwidth}@{}}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.82\textwidth}@{}}
 \textbf{Agentic AI} & LangGraph, LangChain, MCP, RAG, multi-agent orchestration, Groq, Google Gemini, Whisper STT \\[1.5pt]
-\textbf{Automation} & n8n, GitHub Actions, REST APIs, Celery, Redis, web scraping (Playwright), YouTube Data API \\[1.5pt]
+\textbf{Automation} & n8n, GitHub Actions, REST APIs, Celery, Redis, YouTube Data API \\[1.5pt]
 \textbf{Full-Stack} & React, Next.js, Three.js, Tailwind CSS, Node.js, Express.js, FastAPI, Firebase, Supabase, Socket.io \\[1.5pt]
-\textbf{Cloud and DevOps} & Docker, Docker Compose, Nginx, CI/CD and cron jobs, Vercel, Render, Supabase Edge Functions, Linux VPS \\[1.5pt]
-\textbf{ML and Tools} & scikit-learn, PyTorch, TensorFlow, MediaPipe, OpenCV, DBSCAN, OSMnx, Git, Postman \\[1.5pt]
+\textbf{ML and Tools} & scikit-learn, PyTorch, TensorFlow, MediaPipe, OpenCV, DBSCAN, OSMnx, Git, Docker, Postman \\[1.5pt]
 \textbf{Way of Working} & AI-assisted development: architecture, directing LLMs, code review, debugging (JS, TypeScript, Python, SQL) \\
 \end{tabular}
 
@@ -73,51 +76,47 @@ MBA (Finance major, Digital Transformation and Analytics minor) with a B.Tech in
 \sub{LangGraph, FastAPI, Next.js, Groq, Gemini}{}
 \begin{itemize}
   \item Architected a 6-agent LangGraph pipeline (Signal, Routing, Alert, Density, Narrative, Supervisor) with parallel fan-out and fan-in.
-  \item Automates incident triage: streams a 250-segment road network on 5s WebSockets with RAG over 12 SOPs, at 0.34s on Groq.
+  \item Streams a 250-segment road network on 5s WebSockets with RAG over 12 SOPs, at 0.34s on Groq.
+\end{itemize}
+
+\entry{InVaq Billing: AI Invoicing Platform for Web, Desktop and Android}{Nov 2026 -- Present}
+\sub{TypeScript, React, Expo, Tauri, Firestore, Gemini, Claude, Razorpay, Upstash Redis}{}
+\begin{itemize}
+  \item Designed a multi-tenant Firestore backend across 3 regional databases (India, EU, US), with field-level XChaCha20-Poly1305 encryption enforced by security rules and Ed25519-signed invoice hashes behind a public verification route.
+  \item Built the AI scan pipeline: schema-constrained Gemini extraction that asks questions on doubtful readings, key and provider failover under one quota reservation refunded on failure, Redis rate limits and prompt-injection tests.
 \end{itemize}
 
 \entry{Aven: Agentic AI CRM and Outreach Autopilot}{Jul 2026 -- Present}
-\sub{React, TypeScript, Supabase, Deno Edge Functions, MCP, Hermes Agent, Claude Code, Gemini, Linux VPS}{}
+\sub{React, TypeScript, Supabase, Deno Edge Functions, MCP, Hermes Agent, Claude Code, Gemini}{}
 \begin{itemize}
-  \item Built a prerendered site and Supabase CRM (leads, deals, proposals, invoices, projects) with 2FA, row-level security, audit log.
-  \item An always-on agent on a self-managed Linux VPS drafts outreach from free lead scrapers (1,400+ prospects sourced); anything that commits the business waits in a human approvals queue.
+  \item Built a Supabase CRM (leads, deals, proposals, invoices) with 2FA, row-level security and an audit log.
+  \item An always-on agent drafts outreach for 1,400+ sourced prospects; anything that commits the business waits in a human approvals queue.
 \end{itemize}
 
-\entry{Portfolio: RAG-Backed Personal Site}{2026}
-\sub{React, Vite, Three.js, Node.js, NVIDIA NIM, GitHub Actions, Vercel Functions}{}
+\entry{VaquaH: AC Sales and Service Platform for a Family HVAC Business}{Oct 2025 -- Present}
+\sub{React, Vite, Node.js, Express, Firebase, Razorpay, Groq Whisper, MediaPipe}{}
 \begin{itemize}
-  \item RAG agent answers from 155 indexed chunks of my GitHub, LinkedIn and resumes, with cited, streamed replies and a recruiter mode that matches a job description to my profile.
-  \item A nightly GitHub Actions job scrapes and re-embeds the knowledge base behind a regression eval; site and API run on Vercel.
+  \item Built server-side checkout: prices recomputed on the server, each checkout payable once, Razorpay plus COD with an online advance for mixed carts, and PIN-code address validation.
+  \item Built a retrieval chat agent on a nightly-rebuilt index, a Whisper voice agent that drives site actions, MediaPipe gesture control, and an LLM fallback chain across 4 providers.
 \end{itemize}
 
-\entry{Cartoon Shorts Engine: Automated Bilingual Story Studio for 6 Channels}{Nov 2026}
-\sub{Python, three.js, FFmpeg, Kokoro TTS, Microsoft neural voices, Composio, scheduled cloud agents}{}
+\entry{Portfolio: RAG-Backed Personal Site}{Dec 2025 -- Present}
+\sub{React, Vite, Three.js, Node.js, Express, NVIDIA NIM, GitHub Actions}{}
 \begin{itemize}
-  \item Fully automated in the cloud: a daily scheduled run per niche picks an idea (Google Trends for the trending niche), writes English and Hinglish scripts, and animates a new cast in a three.js cartoon world.
-  \item Voices each language with its own engine (narrator plus character voices), renders and mixes with FFmpeg, burns in captions, and publishes a Short and Reel to 6 YouTube and Instagram channels via Composio.
-\end{itemize}
-
-\entry{VaquaH: Platform for my Family's HVAC and Cooling Business}{Oct 2025 -- Present}
-\sub{React, Node.js, Express, Firebase, Razorpay, Docker, Nginx, Vercel}{}
-\begin{itemize}
-  \item Launched a production e-commerce platform: 50+ products, smart search, coupons, tiered shipping, Razorpay and COD checkout.
-  \item Moves phone-led ordering and scheduling to self-service via 8 service modules and a RAG chatbot with voice control.
-  \item Dockerised behind an Nginx proxy, with a LangGraph agent auto-scaling backend replicas; frontend live on Vercel at vaquah.in.
+  \item RAG agent over 155 indexed chunks of my GitHub, LinkedIn and resumes, with cited, streamed replies and a job-description fit mode.
+  \item A nightly job re-embeds the knowledge base behind a regression eval.
 \end{itemize}
 
 %======================== ACHIEVEMENTS ========================
 \section{Achievements and Positions}
 \entry{Hackathon Winner, 1st Place: Aetrix 2026, PDEU}{Mar 21--22, 2026}
 {\small Won 1st with TrafficMind in Smart Transportation as Team 2AM Coders, over 36 hours, judged across all 3 evaluation phases.}\par\vspace{3pt}
-\entry{Student Coordinator, Swayam: The Entrepreneurship Club, IMNU}{2026--2028}
-{\small Responsible for Administration, Public Relations and Event Management.}\par\vspace{3pt}
-\entry{Captain, School Kho Kho Team {\normalfont\small (about 3 years); led the city team at the state-level Khel Mahakumbh in Std 8}}{}
+\entry{Captain, School Kho Kho Team \normalfont{\small (about 3 years); led the city team at the state-level Khel Mahakumbh in Std 8}}{}
 
-%======================== EDUCATION AND CERTIFICATIONS ========================
+%======================== EDUCATION ========================
 \section{Education and Certifications}
 \entry{Nirma University, Ahmedabad \normalfont{\itshape Integrated B.Tech (CSE) and MBA}}{2023 -- 2028}
-{\small MBA: Finance (Major), Digital Transformation and Analytics (Minor)}\par\vspace{3pt}
-% certifications
+{\small MBA: Finance (Major), Digital Transformation and Analytics (Minor)}\par\vspace{2pt}
 {\small Introduction to LangGraph \textperiodcentered\ n8n: No Code AI Agent Builder (Simplilearn) \textperiodcentered\ Cloud Foundations (AWS Academy) \textperiodcentered\ Power BI for Beginners \textperiodcentered\ C for Everyone Part 2 (Coursera)}
 
 \end{document}

@@ -8,7 +8,7 @@
     "linkedin": "https://www.linkedin.com/in/hetav-shah-26601722b",
     "portfolio": "https://portfolio.vaquah.in"
   },
-  "summary": "MBA (Finance major, Digital Transformation and Analytics minor) with a B.Tech in Computer Science, building AI systems that automate business and finance workflows end to end. I design the whole system first, build it AI-first and deploy it myself (Docker, GitHub Actions, Vercel, Render, Supabase, Linux VPS). Shipped: TrafficMind, a 6-agent LangGraph traffic-incident co-pilot that took 1st place at Aetrix 2026; Aven, an agent-run CRM with an approvals queue and audit trail; and VaquaH, a live commerce platform with Razorpay payments. Led the intern team at NTS Global Nihon. I pair production engineering with an MBA's business and analytics lens to turn manual workflows into governed, self-serve systems. Finance is a growing strength I am building alongside the MBA.",
+  "summary": "MBA (Finance major, Digital Transformation and Analytics minor) with a B.Tech in Computer Science, building AI systems that automate business and finance workflows end to end. I design the whole system first and build it AI-first: a 6-agent LangGraph co-pilot that took 1st place at Aetrix 2026, an agent-run CRM with an approvals queue and audit trail covering leads, proposals and invoices, and a live commerce platform with Razorpay payments. Led the intern team at NTS Global Nihon. I pair production engineering with an MBA's business and analytics lens to turn manual workflows into governed, self-serve systems. Finance is a growing strength: I am building its fundamentals alongside the MBA.",
   "skills": {
     "Agentic AI": [
       "LangGraph",
@@ -26,7 +26,6 @@
       "REST APIs",
       "Celery",
       "Redis",
-      "web scraping (Playwright)",
       "YouTube Data API"
     ],
     "Full-Stack": [
@@ -41,16 +40,6 @@
       "Supabase",
       "Socket.io"
     ],
-    "Cloud and DevOps": [
-      "Docker",
-      "Docker Compose",
-      "Nginx",
-      "CI/CD and cron jobs",
-      "Vercel",
-      "Render",
-      "Supabase Edge Functions",
-      "Linux VPS"
-    ],
     "ML and Tools": [
       "scikit-learn",
       "PyTorch",
@@ -60,6 +49,7 @@
       "DBSCAN",
       "OSMnx",
       "Git",
+      "Docker",
       "Postman"
     ],
     "Way of Working": [
@@ -93,48 +83,47 @@
       "subtitleMeta": "",
       "bullets": [
         "Architected a 6-agent LangGraph pipeline (Signal, Routing, Alert, Density, Narrative, Supervisor) with parallel fan-out and fan-in.",
-        "Automates incident triage: streams a 250-segment road network on 5s WebSockets with RAG over 12 SOPs, at 0.34s on Groq."
+        "Streams a 250-segment road network on 5s WebSockets with RAG over 12 SOPs, at 0.34s on Groq."
+      ]
+    },
+    {
+      "title": "InVaq Billing: AI Invoicing Platform for Web, Desktop and Android",
+      "meta": "Nov 2026 -- Present",
+      "subtitle": "TypeScript, React, Expo, Tauri, Firestore, Gemini, Claude, Razorpay, Upstash Redis",
+      "subtitleMeta": "",
+      "bullets": [
+        "Designed a multi-tenant Firestore backend across 3 regional databases (India, EU, US), with field-level XChaCha20-Poly1305 encryption enforced by security rules and Ed25519-signed invoice hashes behind a public verification route.",
+        "Built the AI scan pipeline: schema-constrained Gemini extraction that asks questions on doubtful readings, key and provider failover under one quota reservation refunded on failure, Redis rate limits and prompt-injection tests."
       ]
     },
     {
       "title": "Aven: Agentic AI CRM and Outreach Autopilot",
       "meta": "Jul 2026 -- Present",
-      "subtitle": "React, TypeScript, Supabase, Deno Edge Functions, MCP, Hermes Agent, Claude Code, Gemini, Linux VPS",
+      "subtitle": "React, TypeScript, Supabase, Deno Edge Functions, MCP, Hermes Agent, Claude Code, Gemini",
       "subtitleMeta": "",
       "bullets": [
-        "Built a prerendered site and Supabase CRM (leads, deals, proposals, invoices, projects) with 2FA, row-level security, audit log.",
-        "An always-on agent on a self-managed Linux VPS drafts outreach from free lead scrapers (1,400+ prospects sourced); anything that commits the business waits in a human approvals queue."
+        "Built a Supabase CRM (leads, deals, proposals, invoices) with 2FA, row-level security and an audit log.",
+        "An always-on agent drafts outreach for 1,400+ sourced prospects; anything that commits the business waits in a human approvals queue."
+      ]
+    },
+    {
+      "title": "VaquaH: AC Sales and Service Platform for a Family HVAC Business",
+      "meta": "Oct 2025 -- Present",
+      "subtitle": "React, Vite, Node.js, Express, Firebase, Razorpay, Groq Whisper, MediaPipe",
+      "subtitleMeta": "",
+      "bullets": [
+        "Built server-side checkout: prices recomputed on the server, each checkout payable once, Razorpay plus COD with an online advance for mixed carts, and PIN-code address validation.",
+        "Built a retrieval chat agent on a nightly-rebuilt index, a Whisper voice agent that drives site actions, MediaPipe gesture control, and an LLM fallback chain across 4 providers."
       ]
     },
     {
       "title": "Portfolio: RAG-Backed Personal Site",
-      "meta": "2026",
-      "subtitle": "React, Vite, Three.js, Node.js, NVIDIA NIM, GitHub Actions, Vercel Functions",
+      "meta": "Dec 2025 -- Present",
+      "subtitle": "React, Vite, Three.js, Node.js, Express, NVIDIA NIM, GitHub Actions",
       "subtitleMeta": "",
       "bullets": [
-        "RAG agent answers from 155 indexed chunks of my GitHub, LinkedIn and resumes, with cited, streamed replies and a recruiter mode that matches a job description to my profile.",
-        "A nightly GitHub Actions job scrapes and re-embeds the knowledge base behind a regression eval; site and API run on Vercel."
-      ]
-    },
-    {
-      "title": "Cartoon Shorts Engine: Automated Bilingual Story Studio for 6 Channels",
-      "meta": "Nov 2026",
-      "subtitle": "Python, three.js, FFmpeg, Kokoro TTS, Microsoft neural voices, Composio, scheduled cloud agents",
-      "subtitleMeta": "",
-      "bullets": [
-        "Fully automated in the cloud: a daily scheduled run per niche picks an idea (Google Trends for the trending niche), writes English and Hinglish scripts, and animates a new cast in a three.js cartoon world.",
-        "Voices each language with its own engine (narrator plus character voices), renders and mixes with FFmpeg, burns in captions, and publishes a Short and Reel to 6 YouTube and Instagram channels via Composio."
-      ]
-    },
-    {
-      "title": "VaquaH: Platform for my Family's HVAC and Cooling Business",
-      "meta": "Oct 2025 -- Present",
-      "subtitle": "React, Node.js, Express, Firebase, Razorpay, Docker, Nginx, Vercel",
-      "subtitleMeta": "",
-      "bullets": [
-        "Launched a production e-commerce platform: 50+ products, smart search, coupons, tiered shipping, Razorpay and COD checkout.",
-        "Moves phone-led ordering and scheduling to self-service via 8 service modules and a RAG chatbot with voice control.",
-        "Dockerised behind an Nginx proxy, with a LangGraph agent auto-scaling backend replicas; frontend live on Vercel at vaquah.in."
+        "RAG agent over 155 indexed chunks of my GitHub, LinkedIn and resumes, with cited, streamed replies and a job-description fit mode.",
+        "A nightly job re-embeds the knowledge base behind a regression eval."
       ]
     }
   ],
@@ -146,15 +135,6 @@
       "subtitleMeta": null,
       "bullets": [
         "Won 1st with TrafficMind in Smart Transportation as Team 2AM Coders, over 36 hours, judged across all 3 evaluation phases."
-      ]
-    },
-    {
-      "title": "Student Coordinator, Swayam: The Entrepreneurship Club, IMNU",
-      "meta": "2026--2028",
-      "subtitle": null,
-      "subtitleMeta": null,
-      "bullets": [
-        "Responsible for Administration, Public Relations and Event Management."
       ]
     },
     {

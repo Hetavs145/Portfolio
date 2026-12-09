@@ -127,7 +127,18 @@ function parseTex(src) {
     );
 
     const combined = sections['education and certifications'] || '';
-    const [combinedEducation, combinedCerts = ''] = combined.split(/%\s*certifications\b.*\n/i);
+    let [combinedEducation, combinedCerts = ''] = combined.split(/%\s*certifications\b.*\n/i);
+    // Without the `% certifications` marker (the Dec 2026 resume has none), the
+    // certificates are the last line of the section that lists several items
+    // joined by \textperiodcentered. Split there so they aren't lost.
+    if (!combinedCerts) {
+        const lines = combinedEducation.split('\n');
+        const at = lines.findLastIndex((l) => (l.match(/\\textperiodcentered/g) ?? []).length >= 2);
+        if (at !== -1) {
+            combinedCerts = lines[at];
+            combinedEducation = lines.filter((_, i) => i !== at).join('\n');
+        }
+    }
     const educationBlock = sections.education || combinedEducation;
     const certificationsBlock = sections.certifications || combinedCerts;
 

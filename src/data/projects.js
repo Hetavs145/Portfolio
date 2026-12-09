@@ -46,6 +46,16 @@ export const projects = [
         production: true,
     },
     {
+        title: 'InVaq Billing',
+        description:
+            'AI invoicing platform for web, desktop and Android. A multi-tenant Firestore backend spans 3 regional databases (India, EU, US), with field-level XChaCha20-Poly1305 encryption enforced by security rules and Ed25519-signed invoice hashes behind a public verification route. Its AI scan pipeline uses schema-constrained Gemini extraction that asks questions on doubtful readings, key and provider failover under one quota reservation refunded on failure, Redis rate limits and prompt-injection tests.',
+        tech: ['TypeScript', 'React', 'Expo', 'Tauri', 'Firestore', 'Gemini', 'Claude', 'Razorpay', 'Upstash Redis'],
+        live: null,
+        github: null,
+        featured: null,
+        production: true,
+    },
+    {
         title: 'Kontexo',
         description:
             'Agentic MCP gateway — a JSON-RPC 2.0 MCP server exposing 19 tools across GitHub, Slack, Sheets and Trello, driven by a 10-node LangGraph state machine. One plain-English prompt drives a multi-step workflow across four services, gated by human approval.',

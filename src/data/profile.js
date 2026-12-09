@@ -71,7 +71,7 @@ export const cursorKeywords = [
 export const resumes = [
     {
         label: 'Current Resume',
-        href: '/Hetav_Shah_Resume.pdf?v=20261201',
+        href: '/Hetav_Shah_Resume.pdf?v=20261207',
         description: 'Current resume — projects, stack, experience',
     },
 ];
