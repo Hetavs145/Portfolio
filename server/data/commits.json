@@ -2,6 +2,10 @@
   "Hetavs145/Portfolio": [
     {
       "date": "2026-12-09",
+      "message": "chore: refresh knowledge base [skip ci]"
+    },
+    {
+      "date": "2026-12-09",
       "message": "Merge pull request #27 from Hetavs145/claude/portfolio-ui-designs-p7jd47"
     },
     {
@@ -15,13 +19,13 @@
     {
       "date": "2026-12-07",
       "message": "Site: add InVaq Billing to Work; remove the Swayam card"
-    },
-    {
-      "date": "2026-12-07",
-      "message": "Resume: December 2026 version"
     }
   ],
   "Hetavs145/VaquaH": [
+    {
+      "date": "2026-12-09",
+      "message": "chore: refresh chat knowledge base"
+    },
     {
       "date": "2026-12-08",
       "message": "chore: refresh chat knowledge base"
@@ -36,10 +40,6 @@
     },
     {
       "date": "2026-12-05",
-      "message": "chore: refresh chat knowledge base"
-    },
-    {
-      "date": "2026-12-04",
       "message": "chore: refresh chat knowledge base"
     }
   ],
@@ -87,6 +87,20 @@
     {
       "date": "2025-09-18",
       "message": "Initial commit"
+    }
+  ],
+  "Hetavs145/Smart-Delivery-Drone-Path-Finder": [
+    {
+      "date": "2026-09-10",
+      "message": "Wire real pathfinding backend, fix auth bypass, repair broken git tracking"
+    },
+    {
+      "date": "2025-11-12",
+      "message": "Initial project import"
+    },
+    {
+      "date": "2025-11-12",
+      "message": "Initial project import"
     }
   ]
 }
