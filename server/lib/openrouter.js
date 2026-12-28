@@ -9,17 +9,12 @@
 import {
     NVIDIA_BASE,
     OPENROUTER_BASE,
-    NVIDIA_EMBED_MODEL,
-    OPENROUTER_EMBED_MODEL,
     NVIDIA_CHAT_MODELS,
     OPENROUTER_CHAT_MODELS,
     nvidiaChatKey,
-    nvidiaEmbedKey,
     openrouterChatKey,
-    openrouterEmbedKey,
     REFERER,
     TITLE,
-    EMBED_BATCH,
     MAX_TOKENS,
     TEMPERATURE,
     REQUEST_TIMEOUT_MS,
@@ -65,123 +60,11 @@ function apiError(status, body, provider = "API") {
     return err;
 }
 
-/**
- * nemotron-3.5-embed is asymmetric: NVIDIA requires `input_type` ("query" for
- * a visitor's question, "passage" for the indexed documents) and embeds the two
- * differently, which is what makes retrieval work. It's sent to OpenRouter too,
- * so a fallback query lands in the same space as the indexed passages.
- */
-async function embedWithProvider(texts, { baseUrl, key, model, providerName, inputType = 'query' }) {
-    const inputs = Array.isArray(texts) ? texts : [texts];
-    if (inputs.length === 0) return [];
-
-    const out = [];
-    for (let i = 0; i < inputs.length; i += EMBED_BATCH) {
-        const batch = inputs.slice(i, i + EMBED_BATCH);
-        const vectors = await withRetry(async () => {
-            const res = await fetchWithTimeout(baseUrl + "/embeddings", {
-                method: "POST",
-                headers: headers(key),
-                body: JSON.stringify({
-                    model,
-                    input: batch,
-                    encoding_format: "float",
-                    input_type: inputType,
-                }),
-            });
-
-            if (!res.ok) throw apiError(res.status, await res.text(), providerName);
-
-            const json = await res.json();
-            if (!Array.isArray(json.data)) {
-                throw new Error(providerName + " embeddings: unexpected response shape");
-            }
-            return json.data
-                .slice()
-                .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
-                .map((d) => d.embedding);
-        });
-        out.push(...vectors);
-    }
-    if (out.length !== inputs.length) {
-        throw new Error("Embedding count mismatch: got " + out.length + ", expected " + inputs.length);
-    }
-    return out;
-}
-
-/**
- * @param {string|string[]} texts
- * @param {{inputType?: 'query'|'passage'}} [options] "passage" for documents
- *   being indexed, "query" (default) for a question being searched.
- */
-export async function embed(texts, { inputType = 'query' } = {}) {
-    const nvKey = nvidiaEmbedKey();
-    const orKey = openrouterEmbedKey();
-
-    if (!nvKey && !orKey) {
-        throw new Error("Neither NVIDIA_EMBED_KEY/NVIDIA_API_KEY nor OPENROUTER_API_KEY is set");
-    }
-
-    // 1. Primary: NVIDIA NIM embeddings
-    if (nvKey) {
-        try {
-            return await embedWithProvider(texts, {
-                baseUrl: NVIDIA_BASE,
-                key: nvKey,
-                model: NVIDIA_EMBED_MODEL.replace(/:free$/, ""),
-                providerName: "NVIDIA",
-                inputType,
-            });
-        } catch (err) {
-            if (!orKey) throw err;
-            console.warn(
-                `[embed] NVIDIA NIM embeddings failed (${err.status || err.message}), falling back to backup OpenRouter key...`
-            );
-        }
-    }
-
-    // 2. Backup: OpenRouter embeddings
-    if (orKey) {
-        return await embedWithProvider(texts, {
-            baseUrl: OPENROUTER_BASE,
-            key: orKey,
-            model: OPENROUTER_EMBED_MODEL,
-            providerName: "OpenRouter",
-            inputType,
-        });
-    }
-}
-
-/**
- * Try each configured embedding provider on its own and report what happened,
- * for server/scripts/check-embed.js. embed() hides a dead primary behind the
- * fallback, which is how the retirement of nemotron-3-embed-1b (410 from both
- * providers on 2026-11-23) went unnoticed until the nightly rebuild had failed
- * for a week.
- * @returns {Promise<{provider: string, model: string, ok: boolean, dim?: number, vector?: number[], error?: string}[]>}
- */
-export async function probeEmbeddings(text = 'What did Hetav build for Aetrix 2026?') {
-    const providers = [];
-    if (nvidiaEmbedKey()) {
-        providers.push({ provider: 'NVIDIA', baseUrl: NVIDIA_BASE, key: nvidiaEmbedKey(), model: NVIDIA_EMBED_MODEL.replace(/:free$/, '') });
-    }
-    if (openrouterEmbedKey()) {
-        providers.push({ provider: 'OpenRouter', baseUrl: OPENROUTER_BASE, key: openrouterEmbedKey(), model: OPENROUTER_EMBED_MODEL });
-    }
-    const results = [];
-    for (const p of providers) {
-        try {
-            const [vec] = await embedWithProvider([text], { ...p, providerName: p.provider, inputType: 'query' });
-            results.push({ provider: p.provider, model: p.model, ok: true, dim: vec.length, vector: vec });
-        } catch (err) {
-            results.push({ provider: p.provider, model: p.model, ok: false, error: String(err.message).slice(0, 200) });
-        }
-    }
-    return results;
-}
-
+// Embeddings run locally, independently of the chat providers.
+export { embedLocal as embed } from './local-embed.js';
+import { embedLocal } from './local-embed.js';
 export async function embedOne(text) {
-    const [vec] = await embed([text]);
+    const [vec] = await embedLocal([text]);
     return vec;
 }
 

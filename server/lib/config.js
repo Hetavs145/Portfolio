@@ -7,33 +7,19 @@
  * NVIDIA NIM is primary; OpenRouter serves as automatic backup on rate limits.
  */
 
+import { MODEL_VERSION } from './local-embed.js';
+
 export const NVIDIA_BASE = "https://integrate.api.nvidia.com/v1";
 export const OPENROUTER_BASE = "https://openrouter.ai/api/v1";
 
 export const nvidiaChatKey = () => process.env.NVIDIA_API_KEY || "";
-export const nvidiaEmbedKey = () =>
-    process.env.NVIDIA_EMBED_KEY || process.env.NVIDIA_API_KEY || "";
 export const openrouterChatKey = () => process.env.OPENROUTER_API_KEY || "";
-export const openrouterEmbedKey = () =>
-    process.env.OPENROUTER_EMBED_KEY || process.env.OPENROUTER_API_KEY || "";
-
 export const isNvidiaChat = () => Boolean(nvidiaChatKey());
-export const isNvidiaEmbed = () => Boolean(nvidiaEmbedKey());
 export const isOpenrouterChat = () => Boolean(openrouterChatKey());
-export const isOpenrouterEmbed = () => Boolean(openrouterEmbedKey());
-
 export const chatKey = () => nvidiaChatKey() || openrouterChatKey();
-export const embedKey = () => nvidiaEmbedKey() || openrouterEmbedKey();
 
-// nemotron-3-embed-1b was retired on 2026-11-23 (410 from both providers).
-// Its successor is served by both under the same name, so the OpenRouter
-// fallback produces vectors in the same space as NVIDIA's.
-export const NVIDIA_EMBED_MODEL = process.env.NVIDIA_EMBED_MODEL || "nvidia/nemotron-3.5-embed-1b";
-export const OPENROUTER_EMBED_MODEL = process.env.OPENROUTER_EMBED_MODEL || "nvidia/nemotron-3.5-embed-1b:free";
-
-export const EMBED_MODEL =
-    process.env.EMBED_MODEL ||
-    (isNvidiaEmbed() ? NVIDIA_EMBED_MODEL : OPENROUTER_EMBED_MODEL);
+// Index and runtime always use exactly the same pinned local model.
+export const EMBED_MODEL = MODEL_VERSION;
 
 export const NVIDIA_CHAT_MODEL =
     process.env.NVIDIA_CHAT_MODEL ||
@@ -87,7 +73,6 @@ export const TOP_K = 6;
 // How many of TOP_K a temporal question ("latest post?") may spend on
 // newest-first pins before similarity fills the rest.
 export const RECENCY_PINS = 3;
-export const EMBED_BATCH = 48; // texts per embeddings request
 
 // Generation
 export const MAX_TOKENS = 400;

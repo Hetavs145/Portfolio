@@ -7,17 +7,13 @@
  *   npm run build:index -- --strict    # fail if any source fell back to cache
  *
  * Every run is a full rebuild. The old index is read into memory (so a failed
- * source can carry its last-good chunks forward), then deleted from disk before
- * anything is collected, then written fresh. No vector is ever reused: all
- * chunks are re-embedded every time, and a crash mid-run leaves no half-updated
- * file behind pretending to be current.
+ * source can carry its last-good chunks forward), and replaced atomically only
+ * after a successful rebuild and freshness validation. No vector is ever reused.
  *
- * The vectors are genuine `nvidia/nemotron-3.5-embed-1b` output (NVIDIA NIM, OpenRouter as fallback).
+ * The vectors are computed by the same pinned MiniLM encoder used at runtime.
  * They're generated here rather than at server boot because both Render free
  * (ephemeral filesystem, 15-min spin-down) and Vercel (read-only filesystem, no
- * warm state) would lose the cache and re-embed on every cold start — which at
- * ~3 calls a rebuild would exhaust the 50/day free quota before a visitor asked
- * anything. Reading a committed file is the thing both platforms do well.
+ * warm state) would lose the cache and re-embed on every cold start.
  *
  * Re-run after editing a resume, adding a repo, or refreshing LinkedIn.
  */
@@ -66,20 +62,6 @@ function carryForward(prev, source) {
     return (prev?.chunks ?? [])
         .filter((c) => c.source === source)
         .map(({ v, s, vector, ...chunk }) => chunk);
-}
-
-/**
- * Delete the committed index before rebuilding.
- *
- * Overwriting at the end would be equivalent on the happy path, but an explicit
- * purge makes the contract visible and means a build that dies halfway leaves no
- * stale index masquerading as fresh. Callers must read `previousIndex()` first if
- * they want its chunks.
- */
-function purgeIndex() {
-    if (!fs.existsSync(OUT)) return;
-    fs.rmSync(OUT);
-    console.log('  purged previous index.json — every chunk is re-embedded from scratch');
 }
 
 async function collect(prev) {
@@ -186,9 +168,7 @@ async function main() {
     const prev = previousIndex();
     const previousCount = prev?.chunks?.length ?? 0;
 
-    // Read first, then purge, then rebuild: the in-memory copy is what a failed
-    // source falls back to, so deleting the file loses nothing.
-    if (!has('--dry')) purgeIndex();
+    // Preserve the last-good index until a full replacement passes validation.
 
     const chunks = await collect(prev);
     console.log(`\n  total     ${chunks.length} chunks`);
@@ -231,12 +211,6 @@ async function main() {
         }),
     };
 
-    fs.mkdirSync(path.dirname(OUT), { recursive: true });
-    fs.writeFileSync(OUT, JSON.stringify(index, null, 0) + '\n');
-
-    const mb = (fs.statSync(OUT).size / 1024 / 1024).toFixed(2);
-    console.log(`\nWrote ${OUT}`);
-    console.log(`  ${index.chunks.length} chunks · dim ${dim} · ${mb} MB`);
 
     const bySource = index.chunks.reduce((acc, c) => {
         acc[c.source] = (acc[c.source] || 0) + 1;
@@ -268,6 +242,10 @@ async function main() {
                 `Check for a failed source fetch before committing this index.`,
         );
     }
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(index) + '\n');
+    fs.renameSync(`${OUT}.tmp`, OUT);
+    console.log(`\nWrote ${OUT} · ${index.chunks.length} chunks · dim ${dim}`);
 }
 
 main().catch((err) => {
