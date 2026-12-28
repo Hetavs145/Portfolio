@@ -1,6 +1,6 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "buildCommand": "node server/scripts/prepare-embedder.js && npm run build",
+    "buildCommand": "npm run build",
     "outputDirectory": "dist",
     "headers": [
         {

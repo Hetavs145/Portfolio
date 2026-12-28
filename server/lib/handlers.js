@@ -14,6 +14,7 @@ import { respondChat, respondFit } from './respond.js';
 import { MIN_JD_CHARS, MAX_JD_CHARS } from './fit.js';
 import { validateLead, deliverLead } from './leads.js';
 import { loadIndex } from './vectorstore.js';
+import { retrieve } from './retrieve.js';
 import { MAX_MESSAGE_CHARS, MAX_HISTORY_TURNS, RATE_PER_MINUTE, RATE_PER_DAY } from './config.js';
 import { applyCors, createLimiter, rejectIfLimited } from './http.js';
 
@@ -86,11 +87,23 @@ export async function handleLead(req, res) {
 }
 
 /** GET /api/health — is the agent up, which provider, which index. */
-export function handleHealth(req, res) {
+let embeddingProbe;
+export async function handleHealth(req, res) {
     if (!gate(req, res, 'GET')) return;
     const index = loadIndex({ quiet: true });
-    return json(res, 200, {
-        status: 'ok',
+    // Optional fixed, cached query checks actual packaged inference without a chat key.
+    // The normal health check remains cheap and never contacts any provider.
+    const probe = req.query?.probe === 'embedding' || new URL(req.url || '/', 'http://localhost').searchParams.get('probe') === 'embedding';
+    let embeddingReady;
+    if (probe) {
+        embeddingProbe ??= retrieve('What is TrafficMind?').then(({ mode, hits }) => ({
+            ready: mode.startsWith('hybrid') && hits.some(({ chunk }) => /TrafficMind/i.test(chunk.title)), mode,
+        })).catch(() => ({ ready: false, mode: 'unavailable' }));
+        embeddingReady = await embeddingProbe;
+    }
+    return json(res, embeddingReady && !embeddingReady.ready ? 503 : 200, {
+        status: embeddingReady && !embeddingReady.ready ? 'degraded' : 'ok',
+        ...(probe ? { embeddingProbe: embeddingReady } : {}),
         agent: 'portfolio-rag-agent',
         provider: process.env.NVIDIA_API_KEY ? 'nvidia-nim' : process.env.OPENROUTER_API_KEY ? 'openrouter' : null,
         backupProvider: process.env.NVIDIA_API_KEY && process.env.OPENROUTER_API_KEY ? 'openrouter' : null,

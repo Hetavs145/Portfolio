@@ -17,7 +17,8 @@
     "verify:render": "node server/scripts/verify-render.js",
     "refresh:website": "node --env-file=.env server/scripts/refresh-website.js",
     "eval": "node --env-file=.env server/scripts/eval.js",
-    "notify:test": "node --env-file=.env server/scripts/test-notify.js"
+    "notify:test": "node --env-file=.env server/scripts/test-notify.js",
+    "prebuild": "node server/scripts/prepare-embedder.js && node server/scripts/check-embed.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
