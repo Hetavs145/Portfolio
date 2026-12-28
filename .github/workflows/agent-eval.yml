@@ -25,27 +25,19 @@ jobs:
         with:
           node-version: '22'
       - name: Install server dependencies
-        run: npm ci --prefix server || npm install --prefix server
+        run: ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --prefix server
       # Offline checks of the Vercel entry points (CORS, rate limit,
       # validation, health); no keys needed.
       - name: API checks
         run: node server/scripts/check-api.js
-      # Is the configured embedding model alive on each provider? The eval
-      # alone can't tell: against an index built with another model it never
-      # calls the embedder.
-      - name: Embedding model check
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
-        run: node server/scripts/check-embed.js
+      - name: Prepare and check pinned local embedding model
+        run: |
+          node server/scripts/prepare-embedder.js
+          node server/scripts/check-embed.js
       - name: Eval
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
         run: |
           if [ -z "$OPENROUTER_API_KEY$NVIDIA_API_KEY" ]; then
             node server/scripts/eval.js --retrieval-only
@@ -59,9 +51,7 @@ jobs:
         continue-on-error: true
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
         run: |
           if [ -z "$OPENROUTER_API_KEY$NVIDIA_API_KEY" ]; then
             echo "No API keys (fork PR?): skipping probes."

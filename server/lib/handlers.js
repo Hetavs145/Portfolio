@@ -95,6 +95,8 @@ export function handleHealth(req, res) {
         provider: process.env.NVIDIA_API_KEY ? 'nvidia-nim' : process.env.OPENROUTER_API_KEY ? 'openrouter' : null,
         backupProvider: process.env.NVIDIA_API_KEY && process.env.OPENROUTER_API_KEY ? 'openrouter' : null,
         retrieval: index?.vectorsUsable ? 'vector' : index ? 'lexical (index model mismatch)' : 'lexical (no index)',
+        embeddingModel: index?.model ?? null,
+        embeddingDimension: index?.dim ?? null,
         chunks: index?.chunks.length ?? 0,
         indexBuiltAt: index?.builtAt ?? null,
     });

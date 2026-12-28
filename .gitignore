@@ -121,3 +121,6 @@ dist
 
 # LinkedIn: per-run check stamp (CI-local, never committed)
 server/data/linkedin.checked.json
+
+# Pinned model assets are fetched and verified at build time
+/server/models/

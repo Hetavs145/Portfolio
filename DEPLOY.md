@@ -6,8 +6,8 @@ chat API.
 
 | Where | What runs there | Keys it needs |
 | --- | --- | --- |
-| **Vercel** | the React site **and** the chat API (`api/*.js` serverless functions) | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (and/or `OPENROUTER_API_KEY`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GITHUB_ISSUES_TOKEN`, optional `ALLOWED_ORIGINS` |
-| **GitHub Actions** | daily knowledge-base refresh and the eval on PRs | `NVIDIA_API_KEY`, `NVIDIA_EMBED_KEY` (or `OPENROUTER_API_KEY`), `RAPIDAPI_KEY` |
+| **Vercel** | the React site **and** the chat API (`api/*.js` serverless functions) | `NVIDIA_API_KEY` (and/or `OPENROUTER_API_KEY`), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GITHUB_ISSUES_TOKEN`, optional `ALLOWED_ORIGINS` |
+| **GitHub Actions** | daily knowledge-base refresh and the eval on PRs | `NVIDIA_API_KEY` (or `OPENROUTER_API_KEY`), `RAPIDAPI_KEY` |
 
 Both the site and the API deploy from the same push to `main`, so there is no separate
 backend to host, keep awake or redeploy. (Production ran the API on Render's free plan until
@@ -22,7 +22,6 @@ want the chat to work on preview deployments):
 
 ```
 NVIDIA_API_KEY        = nvapi-...           chat (primary provider)
-NVIDIA_EMBED_KEY      = nvapi-...           query embeddings (may be the same key)
 OPENROUTER_API_KEY    = sk-or-v1-...        fallback provider (optional but recommended)
 TELEGRAM_BOT_TOKEN    = ...                 leads + unanswered-question alerts
 TELEGRAM_CHAT_ID      = ...
@@ -75,7 +74,7 @@ Repo → **Settings → Secrets and variables → Actions**.
 Secrets:
 
 ```
-NVIDIA_API_KEY / NVIDIA_EMBED_KEY   (embeddings; or OPENROUTER_API_KEY)
+NVIDIA_API_KEY or OPENROUTER_API_KEY (chat only)
 OPENROUTER_API_KEY      (fallback, and the eval's backup chat provider)
 RAPIDAPI_KEY            (LinkedIn; omit and LinkedIn is skipped cleanly)
 RAPIDAPI_KEY_FALLBACK   (optional second bucket)
@@ -142,3 +141,7 @@ The push is what deploys it.
 | 429 | per-IP rate limit; wait a minute |
 | 503 "model pools are all busy" | every model was rate-limited at once; transient, retry shortly |
 | Answers are stale | the daily workflow hasn't run or is failing — check the Actions tab |
+
+### Local embeddings
+
+The quantized Apache-2.0 MiniLM model is pinned and its assets verified at build time. Run `node server/scripts/prepare-embedder.js` after installing dependencies before rebuilding or testing retrieval. Vercel bundles the assets and uses CPU inference, not external embedding APIs. Both CI and runtime share one immutable model identity; changing the model requires a full rebuild and retrieval evaluation.

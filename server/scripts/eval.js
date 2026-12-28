@@ -144,8 +144,9 @@ async function main() {
         let ok = true;
 
         if (c.retrieval) {
-            const { hits } = await retrieve(c.q);
-            const problems = checkRetrieval(c, hits);
+            const { hits, mode } = await retrieve(c.q);
+            const problems = checkRetrieval(c, hits) ?? [];
+            if (!mode.startsWith('hybrid')) problems.push(`retrieval unexpectedly fell back to ${mode}`);
             if (problems?.length) {
                 retrievalFail++;
                 ok = false;

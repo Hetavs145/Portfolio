@@ -1,6 +1,6 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "buildCommand": "npm run build",
+    "buildCommand": "node server/scripts/prepare-embedder.js && npm run build",
     "outputDirectory": "dist",
     "headers": [
         {
@@ -34,7 +34,9 @@
     "functions": {
         "api/*.js": {
             "maxDuration": 60,
-            "includeFiles": "server/data/**"
+            "includeFiles": "server/{data,models}/**",
+            "excludeFiles": "node_modules/onnxruntime-node/bin/napi-v3/{darwin,win32,linux/arm64}/**"
         }
-    }
+    },
+    "installCommand": "ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci"
 }

@@ -52,7 +52,7 @@ jobs:
           node-version: '22'
 
       - name: Install server dependencies
-        run: npm ci --prefix server || npm install --prefix server
+        run: ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --prefix server
 
       - name: Re-parse resumes
         run: node server/scripts/parse-resumes.js
@@ -93,7 +93,7 @@ jobs:
         # and playwright is a devDependency of the ROOT package — without this the
         # crawler's dynamic import fails and the run silently uses a stale crawl.
         run: |
-          npm install --no-save playwright
+          ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install --no-save playwright
           npx playwright install chromium
 
       - name: Crawl the portfolio site
@@ -104,15 +104,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://portfolio.vaquah.in' }}
         run: node server/scripts/refresh-website.js
 
-      # Fail fast, with a clear message, if the embedding model was retired
-      # (nemotron-3-embed-1b was, on 2026-11-23, and every rebuild failed after).
-      - name: Embedding model check
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
-        run: node server/scripts/check-embed.js
+      - name: Prepare and check pinned local embedding model
+        run: |
+          node server/scripts/prepare-embedder.js
+          node server/scripts/check-embed.js
 
       # Full rebuild every run: the previous index.json is deleted and every chunk
       # is re-embedded from scratch. GITHUB_TOKEN is the Actions-scoped token —
@@ -123,9 +118,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
         # --strict fails the run if any source fell back to cached or stale data,
         # so a degraded night is a red X rather than a quiet shipment of old text.
         # Push-triggered runs skip the LinkedIn refresh, so they can't vouch for
@@ -138,9 +131,7 @@ jobs:
       - name: Eval the rebuilt agent
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_EMBED_KEY: ${{ secrets.NVIDIA_EMBED_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_EMBED_KEY: ${{ secrets.OPENROUTER_EMBED_KEY }}
           EVAL_MIN_PASS_RATE: ${{ vars.EVAL_MIN_PASS_RATE || '0.8' }}
         run: node server/scripts/eval.js
 
